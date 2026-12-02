@@ -1,0 +1,33 @@
+
+@import "./styles/tokens.css";
+@import "tailwindcss";
+
+/* Map design tokens into Tailwind utility classes */
+@theme inline {
+  --color-brand-50: var(--brand-50);
+  --color-brand-100: var(--brand-100);
+  --color-brand-200: var(--brand-200);
+  --color-brand-300: var(--brand-300);
+  --color-brand-400: var(--brand-400);
+  --color-brand-500: var(--brand-500);
+  --color-brand-600: var(--brand-600);
+  --color-brand-700: var(--brand-700);
+  --color-brand-800: var(--brand-800);
+  --color-brand-900: var(--brand-900);
+  --color-brand-950: var(--brand-950);
+
+  --color-surface: var(--surface);
+  --color-page: var(--bg);
+  --color-line: var(--border);
+  --color-ink: var(--text);
+  --color-muted: var(--text-muted);
+
+  --color-success: var(--success);
+  --color-success-soft: var(--success-bg);
+
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-bg);
+
+  --font-sans: var(--font-family-sans);
+}
+
