@@ -5,7 +5,9 @@ import ProtocolLayout from '../layouts/ProtocolLayout'
 import AdminLayout from '../layouts/AdminLayout'
 
 import ProtocolRoute from '../components/auth/ProtocolRoute'
+import AdminRoute from '../components/auth/AdminRoute'
 import ProtocolLogin from '../pages/protocol/ProtocolLogin'
+import AdminLogin from '../pages/admin/AdminLogin'
 
 import AdminDashboard from '../pages/admin/AdminDashboard'
 import ServicesManagement from '../pages/admin/ServicesManagement'
@@ -22,9 +24,9 @@ import StudentProfile from '../pages/student/StudentProfile'
 
 import ProtocolDashboard from '../pages/protocol/ProtocolDashboard'
 import TakeAttendance from '../pages/protocol/TakeAttendance'
+import ProtocolHistory from '../pages/protocol/ProtocolHistory'
 
 import Home from '../pages/Home'
-import ComingSoon from '../components/shared/ComingSoon'
 
 function NotFound() {
   return (
@@ -35,15 +37,6 @@ function NotFound() {
         Return home
       </Link>
     </main>
-  )
-}
-
-function Placeholder({ title }) {
-  return (
-    <ComingSoon
-      title={title}
-      description={`Manage and view your ${title.toLowerCase()} information.`}
-    />
   )
 }
 
@@ -65,10 +58,7 @@ export default function AppRoutes() {
         <Route path="/protocol" element={<ProtocolLayout />}>
           <Route index element={<ProtocolDashboard />} />
           <Route path="attendance" element={<TakeAttendance />} />
-          <Route
-            path="history"
-            element={<Placeholder title="Attendance Session History" />}
-          />
+          <Route path="history" element={<ProtocolHistory />} />
         </Route>
       </Route>
 
@@ -78,14 +68,18 @@ export default function AppRoutes() {
         element={<Navigate to="/protocol/login" replace />}
       />
 
-      <Route path="/admin" element={<AdminLayout />}>
-        <Route index element={<AdminDashboard />} />
-        <Route path="students" element={<StudentsManagement />} />
-        <Route path="attendance" element={<AttendanceRecords />} />
-        <Route path="services" element={<ServicesManagement />} />
-        <Route path="workers" element={<WorkersManagement />} />
-        <Route path="reports" element={<Reports />} />
-        <Route path="settings" element={<SystemSettings />} />
+      <Route path="/admin/login" element={<AdminLogin />} />
+
+      <Route element={<AdminRoute />}>
+        <Route path="/admin" element={<AdminLayout />}>
+          <Route index element={<AdminDashboard />} />
+          <Route path="students" element={<StudentsManagement />} />
+          <Route path="attendance" element={<AttendanceRecords />} />
+          <Route path="services" element={<ServicesManagement />} />
+          <Route path="workers" element={<WorkersManagement />} />
+          <Route path="reports" element={<Reports />} />
+          <Route path="settings" element={<SystemSettings />} />
+        </Route>
       </Route>
 
       <Route path="/404" element={<NotFound />} />

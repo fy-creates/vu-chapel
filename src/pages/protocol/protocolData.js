@@ -74,3 +74,58 @@ export function formatProtocolTime(time) {
     minute: '2-digit',
   })
 }
+
+// Demonstration records for the Protocol Attendance History page.
+// Replace with verified backend records during the integration phase.
+export const protocolHistoryRecords = [
+  {
+    id: 'HIST-001',
+    title: 'Sunday Chapel Service',
+    serviceType: 'Sunday Service',
+    date: '2026-11-29',
+    attendanceStartTime: '07:00',
+    attendanceEndTime: '08:00',
+    venue: 'University Chapel',
+    studentsRecorded: 248,
+  },
+  {
+    id: 'HIST-002',
+    title: 'Midweek Chapel Service',
+    serviceType: 'Midweek Service',
+    date: '2026-11-25',
+    attendanceStartTime: '16:00',
+    attendanceEndTime: '17:00',
+    venue: 'University Chapel',
+    studentsRecorded: 186,
+  },
+  {
+    id: 'HIST-003',
+    title: 'Sunday Chapel Service',
+    serviceType: 'Sunday Service',
+    date: '2026-11-22',
+    attendanceStartTime: '07:00',
+    attendanceEndTime: '08:00',
+    venue: 'University Chapel',
+    studentsRecorded: 231,
+  },
+  {
+    id: 'HIST-004',
+    title: 'Special Thanksgiving Service',
+    serviceType: 'Special Event',
+    date: '2026-11-20',
+    attendanceStartTime: '10:00',
+    attendanceEndTime: '12:00',
+    venue: 'University Auditorium',
+    studentsRecorded: 312,
+  },
+  {
+    id: 'HIST-005',
+    title: 'Midweek Chapel Service',
+    serviceType: 'Midweek Service',
+    date: '2026-11-18',
+    attendanceStartTime: '16:00',
+    attendanceEndTime: '17:00',
+    venue: 'University Chapel',
+    studentsRecorded: 174,
+  },
+]

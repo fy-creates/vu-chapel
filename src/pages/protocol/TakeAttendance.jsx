@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import {
   Camera,
-  ScanFace,
   Users,
   ShieldCheck,
   RotateCcw,
@@ -15,6 +14,7 @@ import PageHeader from '../../components/shared/PageHeader'
 import Card from '../../components/ui/Card'
 import Badge from '../../components/ui/Badge'
 import Button from '../../components/ui/Button'
+import CameraPreview from '../../components/protocol/CameraPreview'
 
 import {
   getServices,
@@ -238,36 +238,22 @@ export default function TakeAttendance() {
                 <Badge variant="primary">Demo mode</Badge>
               </div>
 
-              <div className="flex min-h-64 flex-col items-center justify-center rounded-xl border-2 border-dashed border-line bg-page p-6 text-center">
-                <div className="mb-4 rounded-full bg-brand-100 p-5 text-brand-700">
-                  <ScanFace size={42} />
-                </div>
+              <CameraPreview />
 
-                <h3 className="font-semibold text-ink">
-                  Facial recognition is not connected
-                </h3>
+              <div className="mt-5 flex flex-wrap gap-3">
+                <Button onClick={simulateRecognition}>
+                  <Camera size={16} />
+                  Simulate student scan
+                </Button>
 
-                <p className="mt-2 max-w-sm text-sm text-muted">
-                  Live camera recognition will be connected through the
-                  backend API. You can test the attendance workflow using
-                  simulated student scans.
-                </p>
-
-                <div className="mt-5 flex flex-wrap justify-center gap-3">
-                  <Button onClick={simulateRecognition}>
-                    <Camera size={16} />
-                    Simulate student scan
-                  </Button>
-
-                  <Button
-                    variant="outline"
-                    onClick={() => setRecognizedStudent(null)}
-                    disabled={!recognizedStudent}
-                  >
-                    <RotateCcw size={15} />
-                    Reset result
-                  </Button>
-                </div>
+                <Button
+                  variant="outline"
+                  onClick={() => setRecognizedStudent(null)}
+                  disabled={!recognizedStudent}
+                >
+                  <RotateCcw size={15} />
+                  Reset result
+                </Button>
               </div>
 
               {recognizedStudent && (

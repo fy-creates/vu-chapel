@@ -6,6 +6,7 @@ import {
 } from 'react'
 
 import { AuthContext } from './authContext'
+import { isProtocolOfficer, isAdministrator } from './authRoles'
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL?.replace(/\/$/, '')
 
@@ -28,12 +29,6 @@ async function request(path, options = {}) {
   return data
 }
 
-function isProtocolOfficer(user) {
-  return ['protocol officer', 'protocol'].includes(
-    user?.role?.toLowerCase?.() || '',
-  )
-}
-
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null)
   const [status, setStatus] = useState(
@@ -51,7 +46,7 @@ export function AuthProvider({ children }) {
 
         if (!active) return
 
-        if (isProtocolOfficer(data.user)) {
+        if (isProtocolOfficer(data.user) || isAdministrator(data.user)) {
           setUser(data.user)
           setStatus('authenticated')
         } else {
@@ -96,6 +91,29 @@ export function AuthProvider({ children }) {
     return data.user
   }, [])
 
+  const adminLogin = useCallback(async (email, password) => {
+    if (!API_BASE_URL) {
+      throw new Error(
+        'Administrator authentication is awaiting backend integration.',
+      )
+    }
+
+    const data = await request('/api/auth/admin/login', {
+      method: 'POST',
+      body: JSON.stringify({ email, password }),
+    })
+
+    if (!isAdministrator(data.user)) {
+      throw new Error(
+        'This account is not authorised to access the Admin Portal.',
+      )
+    }
+
+    setUser(data.user)
+    setStatus('authenticated')
+    return data.user
+  }, [])
+
   const logout = useCallback(async () => {
     if (API_BASE_URL) {
       try {
@@ -112,8 +130,8 @@ export function AuthProvider({ children }) {
   }, [])
 
   const value = useMemo(
-    () => ({ user, status, login, logout }),
-    [user, status, login, logout],
+    () => ({ user, status, login, adminLogin, logout }),
+    [user, status, login, adminLogin, logout],
   )
 
   return (

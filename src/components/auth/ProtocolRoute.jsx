@@ -1,5 +1,6 @@
 import { Navigate, Outlet, useLocation } from 'react-router'
 import { useAuth } from '../../context/useAuth'
+import { isProtocolOfficer } from '../../context/authRoles'
 
 export default function ProtocolRoute() {
   const { user, status } = useAuth()
@@ -13,6 +14,10 @@ export default function ProtocolRoute() {
         </p>
       </main>
     )
+  }
+
+  if (status === 'authenticated' && user && !isProtocolOfficer(user)) {
+    return <Navigate to="/admin" replace />
   }
 
   if (status !== 'authenticated' || !user) {
