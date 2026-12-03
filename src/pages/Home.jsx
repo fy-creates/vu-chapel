@@ -4,7 +4,7 @@ import { Link } from 'react-router'
 import { ArrowRight, Fingerprint, ShieldCheck, BookOpen } from 'lucide-react'
 
 import campusImage from '../assets/Vision-University-Campus-Entrance.png'
-import chapelLogo from '../assets/vu-chapel-logo.jpeg'
+import chapelLogo from '../assets/vu-chapel-logo.png'
 
 export default function Home() {
   const [matricNumber, setMatricNumber] = useState('')

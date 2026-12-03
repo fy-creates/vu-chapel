@@ -1,8 +1,8 @@
-
-import { Bell, Menu, Search } from 'lucide-react'
+import { Bell, LogOut, Menu, Search } from 'lucide-react'
 
 export default function Topbar({
   onMenuClick,
+  onLogout,
   user = { name: 'User', role: 'Portal User' },
 }) {
   return (
@@ -37,7 +37,7 @@ export default function Topbar({
 
         <div className="flex items-center gap-2">
           <div className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-100 text-sm font-bold text-brand-800">
-            {user.name.charAt(0).toUpperCase()}
+            {user.name?.charAt(0).toUpperCase() || 'U'}
           </div>
 
           <div className="hidden sm:block">
@@ -47,6 +47,18 @@ export default function Topbar({
             <p className="text-xs text-muted">{user.role}</p>
           </div>
         </div>
+
+        {onLogout && (
+          <button
+            type="button"
+            onClick={onLogout}
+            aria-label="Log out"
+            title="Log out"
+            className="rounded-lg p-2 text-muted transition hover:bg-danger-soft hover:text-danger"
+          >
+            <LogOut size={19} />
+          </button>
+        )}
       </div>
     </header>
   )

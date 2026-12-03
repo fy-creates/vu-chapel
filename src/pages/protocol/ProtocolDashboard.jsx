@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import {
   CalendarDays,
@@ -6,16 +7,48 @@ import {
   ArrowRight,
   AlertCircle,
 } from 'lucide-react'
+
 import PageHeader from '../../components/shared/PageHeader'
 import Card from '../../components/ui/Card'
 import Badge from '../../components/ui/Badge'
 import Button from '../../components/ui/Button'
-import { protocolServices, recentProtocolActivity } from './protocolData'
+import { recentProtocolActivity } from './protocolData'
+
+import {
+  getServices,
+  subscribeToServices,
+  getAttendanceSessionState,
+  getCurrentAttendanceSession,
+  formatServiceDate,
+  formatServiceTime,
+} from '../../data/serviceData'
 
 export default function ProtocolDashboard() {
-  const upcomingServices = protocolServices.filter(
-    (service) => service.status === 'Scheduled'
+  const [services, setServices] = useState(() => getServices())
+  const [now, setNow] = useState(() => new Date())
+
+  useEffect(() => {
+    function refreshData() {
+      setServices(getServices())
+      setNow(new Date())
+    }
+
+    const unsubscribe = subscribeToServices(refreshData)
+    const timer = window.setInterval(() => {
+      setNow(new Date())
+    }, 15000)
+
+    return () => {
+      unsubscribe()
+      window.clearInterval(timer)
+    }
+  }, [])
+
+  const upcomingServices = services.filter(
+    (service) => getAttendanceSessionState(service, now) === 'upcoming',
   )
+
+  const currentSession = getCurrentAttendanceSession(services, now)
 
   return (
     <div>
@@ -81,6 +114,61 @@ export default function ProtocolDashboard() {
         </div>
       </Card>
 
+      <Card className="mb-6">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <div className="mb-2 flex items-center gap-2">
+              <h2 className="font-bold text-ink">Attendance session</h2>
+              {currentSession.state === 'open' ? (
+                <Badge variant="success">Open now</Badge>
+              ) : currentSession.state === 'upcoming' ? (
+                <Badge variant="primary">Upcoming</Badge>
+              ) : (
+                <Badge variant="neutral">Unavailable</Badge>
+              )}
+            </div>
+
+            {currentSession.service ? (
+              <>
+                <p className="font-semibold text-ink">
+                  {currentSession.service.title}
+                </p>
+                <p className="mt-1 text-sm text-muted">
+                  {formatServiceDate(currentSession.service.date)}
+                </p>
+                <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted">
+                  <p>
+                    Opens:{' '}
+                    <span className="font-semibold text-ink">
+                      {formatServiceTime(currentSession.service.attendanceStartTime)}
+                    </span>
+                  </p>
+                  <p>
+                    Closes:{' '}
+                    <span className="font-semibold text-ink">
+                      {formatServiceTime(currentSession.service.attendanceEndTime)}
+                    </span>
+                  </p>
+                </div>
+              </>
+            ) : (
+              <p className="text-sm text-muted">
+                There are no upcoming attendance sessions.
+              </p>
+            )}
+          </div>
+
+          <Link to="/protocol/attendance">
+            <Button>
+              <ClipboardCheck size={16} />
+              {currentSession.state === 'open'
+                ? 'Open attendance scanner'
+                : 'View attendance session'}
+            </Button>
+          </Link>
+        </div>
+      </Card>
+
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>
           <div className="mb-4 flex items-center justify-between">
@@ -98,8 +186,16 @@ export default function ProtocolDashboard() {
                   <div>
                     <p className="font-medium text-ink">{service.title}</p>
                     <p className="mt-1 text-sm text-muted">
-                      {service.date} · {service.time}
+                      {formatServiceDate(service.date)}
                     </p>
+                    <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted">
+                      <span>
+                        Opens: {formatServiceTime(service.attendanceStartTime)}
+                      </span>
+                      <span>
+                        Closes: {formatServiceTime(service.attendanceEndTime)}
+                      </span>
+                    </div>
                   </div>
                   <Badge variant="primary">Upcoming</Badge>
                 </div>

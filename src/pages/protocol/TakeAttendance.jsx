@@ -1,12 +1,9 @@
-
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   Camera,
   ScanFace,
-  CheckCircle2,
   Users,
   ShieldCheck,
-  Play,
   RotateCcw,
   CalendarDays,
   Clock3,
@@ -20,105 +17,112 @@ import Badge from '../../components/ui/Badge'
 import Button from '../../components/ui/Button'
 
 import {
-  protocolServices,
-  formatProtocolDate,
-} from './protocolData'
+  getServices,
+  subscribeToServices,
+  getCurrentAttendanceSession,
+  formatServiceDate,
+  formatServiceTime,
+} from '../../data/serviceData'
+
+const demoStudents = [
+  {
+    name: 'Daniel Okafor',
+    matricNumber: 'VU/CSC/2023/001',
+    department: 'Computer Science',
+    level: '300 Level',
+  },
+  {
+    name: 'Sarah Williams',
+    matricNumber: 'VU/CSC/2022/014',
+    department: 'Computer Science',
+    level: '400 Level',
+  },
+  {
+    name: 'Michael James',
+    matricNumber: 'VU/ENG/2023/008',
+    department: 'Engineering',
+    level: '300 Level',
+  },
+]
 
 export default function TakeAttendance() {
-  const [selectedService, setSelectedService] = useState('')
-  const [sessionStarted, setSessionStarted] = useState(false)
+  const [services, setServices] = useState(() => getServices())
+  const [now, setNow] = useState(() => new Date())
+  const [markedByService, setMarkedByService] = useState({})
   const [recognizedStudent, setRecognizedStudent] = useState(null)
-  const [markedStudents, setMarkedStudents] = useState([])
   const [demoIndex, setDemoIndex] = useState(0)
 
-  const demoStudents = [
-    {
-      name: 'Daniel Okafor',
-      matricNumber: 'VU/CSC/2023/001',
-      department: 'Computer Science',
-      level: '300 Level',
-    },
-    {
-      name: 'Sarah Williams',
-      matricNumber: 'VU/CSC/2022/014',
-      department: 'Computer Science',
-      level: '400 Level',
-    },
-    {
-      name: 'Michael James',
-      matricNumber: 'VU/ENG/2023/008',
-      department: 'Engineering',
-      level: '300 Level',
-    },
-  ]
-
-  const service = protocolServices.find(
-    (item) => item.id === selectedService,
-  )
-
-  function startSession() {
-    if (!selectedService) return
-
-    setSessionStarted(true)
-    setRecognizedStudent(null)
-    setMarkedStudents([])
-  }
-
-  function simulateRecognition() {
-    const nextStudent = demoStudents[demoIndex % demoStudents.length]
-
-    const alreadyMarked = markedStudents.some(
-      (item) => item.matricNumber === nextStudent.matricNumber,
-    )
-
-    setDemoIndex((current) => current + 1)
-
-    if (alreadyMarked) {
-      setRecognizedStudent({
-        ...nextStudent,
-        alreadyMarked: true,
-      })
-      return
+  useEffect(() => {
+    function refreshData() {
+      setServices(getServices())
+      setNow(new Date())
     }
 
+    const unsubscribe = subscribeToServices(refreshData)
+    const timer = window.setInterval(() => {
+      setNow(new Date())
+    }, 5000)
+
+    return () => {
+      unsubscribe()
+      window.clearInterval(timer)
+    }
+  }, [])
+
+  const currentSession = getCurrentAttendanceSession(services, now)
+  const service = currentSession.service
+  const sessionOpen = currentSession.state === 'open'
+  const markedStudents = service
+    ? markedByService[service.id] || []
+    : []
+
+  function simulateRecognition() {
+    if (!sessionOpen || !service) return
+
+    const student = demoStudents[demoIndex % demoStudents.length]
+    setDemoIndex((current) => current + 1)
+
+    const alreadyMarked = markedStudents.some(
+      (item) => item.matricNumber === student.matricNumber,
+    )
+
     setRecognizedStudent({
-      ...nextStudent,
-      alreadyMarked: false,
+      ...student,
+      alreadyMarked,
     })
-  }
 
-  function confirmAttendance() {
-    if (!recognizedStudent || recognizedStudent.alreadyMarked) return
+    if (alreadyMarked) return
 
-    setMarkedStudents((current) => [
-      {
-        ...recognizedStudent,
-        time: new Date().toLocaleTimeString('en-NG', {
-          hour: '2-digit',
-          minute: '2-digit',
-        }),
-      },
+    const attendanceRecord = {
+      ...student,
+      time: new Date().toLocaleTimeString('en-NG', {
+        hour: '2-digit',
+        minute: '2-digit',
+      }),
+    }
+
+    setMarkedByService((current) => ({
       ...current,
-    ])
-
-    setRecognizedStudent(null)
-  }
-
-  function endSession() {
-    setSessionStarted(false)
-    setRecognizedStudent(null)
+      [service.id]: [
+        attendanceRecord,
+        ...(current[service.id] || []),
+      ],
+    }))
   }
 
   return (
     <div className="space-y-6">
       <PageHeader
         title="Take Attendance"
-        description="Select a chapel service and manage its attendance scanning session."
+        description="The attendance scanner automatically detects the active chapel service."
       />
 
       <div className="rounded-xl border border-brand-200 bg-brand-50 p-4">
         <div className="flex items-start gap-3">
-          <ShieldCheck className="mt-0.5 shrink-0 text-brand-700" size={20} />
+          <ShieldCheck
+            className="mt-0.5 shrink-0 text-brand-700"
+            size={20}
+          />
           <div>
             <p className="text-sm font-semibold text-brand-900">
               Protocol access restrictions
@@ -133,72 +137,79 @@ export default function TakeAttendance() {
       </div>
 
       <Card>
-        <div className="mb-4">
-          <h2 className="font-bold text-ink">Select chapel service</h2>
-          <p className="mt-1 text-sm text-muted">
-            Choose the service for which you are taking attendance.
-          </p>
-        </div>
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <div className="mb-2 flex items-center gap-2">
+              <h2 className="font-bold text-ink">Attendance session</h2>
+              {sessionOpen ? (
+                <Badge variant="success">Open now</Badge>
+              ) : currentSession.state === 'upcoming' ? (
+                <Badge variant="primary">Upcoming</Badge>
+              ) : (
+                <Badge variant="neutral">Unavailable</Badge>
+              )}
+            </div>
 
-        <div className="grid gap-3 md:grid-cols-2">
-          {protocolServices.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              disabled={sessionStarted}
-              onClick={() => setSelectedService(item.id)}
-              className={`rounded-xl border p-4 text-left transition ${
-                selectedService === item.id
-                  ? 'border-brand-600 bg-brand-50 ring-2 ring-brand-100'
-                  : 'border-line bg-white hover:border-brand-300'
-              } disabled:cursor-not-allowed disabled:opacity-70`}
-            >
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <p className="font-semibold text-ink">{item.title}</p>
-                  <p className="mt-1 text-xs text-muted">{item.id}</p>
+            {service ? (
+              <>
+                <p className="font-semibold text-ink">{service.title}</p>
+                <div className="mt-2 space-y-2 text-sm text-muted">
+                  <p className="flex items-center gap-2">
+                    <CalendarDays size={15} />
+                    {formatServiceDate(service.date)}
+                  </p>
+
+                  <div className="flex flex-wrap gap-x-5 gap-y-1">
+                    <p className="flex items-center gap-2">
+                      <Clock3 size={15} />
+                      Opens: {formatServiceTime(service.attendanceStartTime)}
+                    </p>
+                    <p className="flex items-center gap-2">
+                      <Clock3 size={15} />
+                      Closes: {formatServiceTime(service.attendanceEndTime)}
+                    </p>
+                  </div>
+
+                  <p className="flex items-center gap-2">
+                    <MapPin size={15} />
+                    {service.venue}
+                  </p>
                 </div>
-                {selectedService === item.id && (
-                  <CheckCircle2 className="text-brand-700" size={20} />
-                )}
-              </div>
+              </>
+            ) : (
+              <p className="text-sm text-muted">
+                No upcoming attendance session is currently available.
+              </p>
+            )}
+          </div>
 
-              <div className="mt-4 space-y-2 text-xs text-muted">
-                <p className="flex items-center gap-2">
-                  <CalendarDays size={14} />
-                  {formatProtocolDate(item.date)}
-                </p>
-                <p className="flex items-center gap-2">
-                  <Clock3 size={14} />
-                  {item.time}
-                </p>
-                <p className="flex items-center gap-2">
-                  <MapPin size={14} />
-                  {item.venue}
-                </p>
-              </div>
-            </button>
-          ))}
-        </div>
-
-        <div className="mt-5 flex flex-wrap gap-3">
-          {!sessionStarted ? (
-            <Button onClick={startSession} disabled={!selectedService}>
-              <Play size={16} />
-              Start attendance session
-            </Button>
-          ) : (
-            <Button variant="danger" onClick={endSession}>
-              End session
-            </Button>
-          )}
-          {sessionStarted && (
-            <Badge variant="success">Session active</Badge>
+          {sessionOpen && (
+            <Badge variant="success">Scanner enabled</Badge>
           )}
         </div>
+
+        {!sessionOpen && currentSession.state === 'upcoming' && service && (
+          <p className="mt-4 rounded-lg bg-brand-50 p-3 text-sm text-brand-800">
+            Attendance opens at{' '}
+            <strong>
+              {formatServiceTime(service.attendanceStartTime)}
+            </strong>
+            {' and closes at '}
+            <strong>
+              {formatServiceTime(service.attendanceEndTime)}
+            </strong>.
+          </p>
+        )}
+
+        {!sessionOpen && currentSession.state === 'closed' && (
+          <p className="mt-4 rounded-lg bg-page p-3 text-sm text-muted">
+            Attendance scanning is unavailable because there is no active
+            or upcoming session.
+          </p>
+        )}
       </Card>
 
-      {sessionStarted && service && (
+      {sessionOpen && service && (
         <>
           <div className="grid gap-4 sm:grid-cols-2">
             <Card>
@@ -207,8 +218,9 @@ export default function TakeAttendance() {
                 {markedStudents.length}
               </p>
             </Card>
+
             <Card>
-              <p className="text-sm text-muted">Selected service</p>
+              <p className="text-sm text-muted">Active service</p>
               <p className="mt-2 font-bold text-ink">{service.title}</p>
               <p className="mt-1 text-xs text-muted">{service.id}</p>
             </Card>
@@ -230,19 +242,23 @@ export default function TakeAttendance() {
                 <div className="mb-4 rounded-full bg-brand-100 p-5 text-brand-700">
                   <ScanFace size={42} />
                 </div>
+
                 <h3 className="font-semibold text-ink">
                   Facial recognition is not connected
                 </h3>
+
                 <p className="mt-2 max-w-sm text-sm text-muted">
-                  The camera and live recognition service will be connected
-                  through the backend API. You can preview the interface
-                  using simulated student scans.
+                  Live camera recognition will be connected through the
+                  backend API. You can test the attendance workflow using
+                  simulated student scans.
                 </p>
+
                 <div className="mt-5 flex flex-wrap justify-center gap-3">
                   <Button onClick={simulateRecognition}>
                     <Camera size={16} />
                     Simulate student scan
                   </Button>
+
                   <Button
                     variant="outline"
                     onClick={() => setRecognizedStudent(null)}
@@ -260,7 +276,7 @@ export default function TakeAttendance() {
                     {recognizedStudent.alreadyMarked ? (
                       <Badge variant="danger">Already marked</Badge>
                     ) : (
-                      <Badge variant="success">Demo recognition result</Badge>
+                      <Badge variant="success">Marked present</Badge>
                     )}
                   </div>
 
@@ -293,17 +309,11 @@ export default function TakeAttendance() {
                     </div>
                   </div>
 
-                  {recognizedStudent.alreadyMarked ? (
-                    <p className="mt-4 text-sm text-danger">
-                      This student has already been marked present in this
-                      demo session.
-                    </p>
-                  ) : (
-                    <Button className="mt-5 w-full" onClick={confirmAttendance}>
-                      <CheckCircle2 size={16} />
-                      Confirm attendance
-                    </Button>
-                  )}
+                  <p className="mt-4 text-sm text-muted">
+                    {recognizedStudent.alreadyMarked
+                      ? 'This student has already been marked present for this service.'
+                      : 'Attendance was recorded automatically in this demo session.'}
+                  </p>
                 </div>
               )}
             </Card>
@@ -313,7 +323,7 @@ export default function TakeAttendance() {
                 <div>
                   <h2 className="font-bold text-ink">Session attendance</h2>
                   <p className="mt-1 text-sm text-muted">
-                    Successfully confirmed scans
+                    Successfully recorded scans
                   </p>
                 </div>
                 <Users className="text-brand-700" size={21} />
@@ -326,7 +336,7 @@ export default function TakeAttendance() {
                     No students marked yet
                   </p>
                   <p className="mt-1 text-xs text-muted">
-                    Confirm a recognised student to see them here.
+                    Successfully simulated scans will appear here.
                   </p>
                 </div>
               ) : (
@@ -343,7 +353,9 @@ export default function TakeAttendance() {
                         <p className="text-xs text-muted">
                           {item.matricNumber}
                         </p>
-                        <p className="mt-1 text-xs text-muted">{item.time}</p>
+                        <p className="mt-1 text-xs text-muted">
+                          {item.time}
+                        </p>
                       </div>
                       <Badge variant="success">Present</Badge>
                     </div>
@@ -356,10 +368,12 @@ export default function TakeAttendance() {
       )}
 
       <p className="text-xs text-muted">
-        Demonstration only: simulated scans and attendance confirmations are
-        stored in temporary page state. They are not sent to the university
-        attendance database.
+        Demonstration only: simulated attendance is stored temporarily in
+        page state. It is not saved to the university attendance database.
+        Live facial recognition and authoritative session enforcement
+        require backend integration.
       </p>
     </div>
   )
 }
+

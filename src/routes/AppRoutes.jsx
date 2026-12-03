@@ -1,20 +1,29 @@
-
 import { Routes, Route, Navigate, Link } from 'react-router'
 
 import StudentLayout from '../layouts/StudentLayout'
 import ProtocolLayout from '../layouts/ProtocolLayout'
 import AdminLayout from '../layouts/AdminLayout'
 
-import AdminDashboard from '../pages/admin/AdminDashboard'
-import StudentDashboard from '../pages/student/StudentDashboard'
-import Home from '../pages/Home'
+import ProtocolRoute from '../components/auth/ProtocolRoute'
+import ProtocolLogin from '../pages/protocol/ProtocolLogin'
 
+import AdminDashboard from '../pages/admin/AdminDashboard'
+import ServicesManagement from '../pages/admin/ServicesManagement'
+import StudentsManagement from '../pages/admin/StudentsManagement'
+import AttendanceRecords from '../pages/admin/AttendanceRecords'
+import WorkersManagement from '../pages/admin/WorkersManagement'
+import Reports from '../pages/admin/Reports'
+import SystemSettings from '../pages/admin/SystemSettings'
+
+import StudentDashboard from '../pages/student/StudentDashboard'
 import AttendanceHistory from '../pages/student/AttendanceHistory'
 import Services from '../pages/student/Services'
 import StudentProfile from '../pages/student/StudentProfile'
 
 import ProtocolDashboard from '../pages/protocol/ProtocolDashboard'
 import TakeAttendance from '../pages/protocol/TakeAttendance'
+
+import Home from '../pages/Home'
 import ComingSoon from '../components/shared/ComingSoon'
 
 function NotFound() {
@@ -50,22 +59,33 @@ export default function AppRoutes() {
         <Route path="profile" element={<StudentProfile />} />
       </Route>
 
-     <Route path="/protocol" element={<ProtocolLayout />}>
-  <Route index element={<ProtocolDashboard />} />
-  <Route path="attendance" element={<TakeAttendance />} />
-  <Route path="history" element={<Placeholder title="Attendance Session History" />} />
-</Route>
+      <Route path="/protocol/login" element={<ProtocolLogin />} />
+
+      <Route element={<ProtocolRoute />}>
+        <Route path="/protocol" element={<ProtocolLayout />}>
+          <Route index element={<ProtocolDashboard />} />
+          <Route path="attendance" element={<TakeAttendance />} />
+          <Route
+            path="history"
+            element={<Placeholder title="Attendance Session History" />}
+          />
+        </Route>
+      </Route>
+
       {/* Temporary redirect for old worker links */}
-      <Route path="/workers/*" element={<Navigate to="/protocol" replace />} />
+      <Route
+        path="/workers/*"
+        element={<Navigate to="/protocol/login" replace />}
+      />
 
       <Route path="/admin" element={<AdminLayout />}>
         <Route index element={<AdminDashboard />} />
-        <Route path="students" element={<Placeholder title="Students Management" />} />
-        <Route path="attendance" element={<Placeholder title="Attendance Records" />} />
-        <Route path="services" element={<Placeholder title="Chapel Services" />} />
-        <Route path="workers" element={<Placeholder title="Workers Management" />} />
-        <Route path="reports" element={<Placeholder title="Reports and Analytics" />} />
-        <Route path="settings" element={<Placeholder title="System Settings" />} />
+        <Route path="students" element={<StudentsManagement />} />
+        <Route path="attendance" element={<AttendanceRecords />} />
+        <Route path="services" element={<ServicesManagement />} />
+        <Route path="workers" element={<WorkersManagement />} />
+        <Route path="reports" element={<Reports />} />
+        <Route path="settings" element={<SystemSettings />} />
       </Route>
 
       <Route path="/404" element={<NotFound />} />
@@ -73,4 +93,3 @@ export default function AppRoutes() {
     </Routes>
   )
 }
-
