@@ -20,6 +20,10 @@
   --text: #1e1a2b;
   --text-muted: #625a73;
 
+  /* Campus accents: the logo's magenta and the lilac of the university gate */
+  --hot: #ee0a70;
+  --lilac: #d8c2f2;
+
   /* Status */
   --success: #15803d;
   --success-bg: #dcfce7;
@@ -35,6 +39,7 @@
 
   /* Typography */
   --font-family-sans: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-family-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
 }
 
 body {

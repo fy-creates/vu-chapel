@@ -1,189 +1,135 @@
-
-import { useState } from 'react'
 import { Link } from 'react-router'
-import { ArrowRight, Fingerprint, ShieldCheck, BookOpen } from 'lucide-react'
 
-import campusImage from '../assets/Vision-University-Campus-Entrance.png'
-import chapelLogo from '../assets/vu-chapel-logo.png'
+import CampusArch from '../components/home/CampusArch'
+import StudentSignIn from '../components/home/StudentSignIn'
+import chapelLogo from '../assets/vu-chapel-logo.webp'
 
-export default function Home() {
-  const [matricNumber, setMatricNumber] = useState('')
-  const [message, setMessage] = useState('')
+const HEADLINE_LINES = ['Every service', 'you attend,', 'on the record.']
 
-  function handleSubmit(event) {
-    event.preventDefault()
-
-    if (!matricNumber.trim()) {
-      setMessage('Please enter your matriculation number.')
-      return
-    }
-
-    setMessage(
-      'Student authentication is not connected yet. CSIS integration will be enabled once the backend is ready.'
-    )
-  }
-
+function BrandMark() {
   return (
-    <div className="min-h-screen bg-[#faf7fb] text-[#32102f]">
-      <main className="grid min-h-screen lg:grid-cols-2">
-        {/* Campus section */}
-        <section className="relative flex min-h-[240px] flex-col justify-between overflow-hidden bg-[#2b0628] px-6 py-6 sm:min-h-[300px] sm:px-12 lg:min-h-screen lg:px-16 lg:py-12">
-          <img
-            src={campusImage}
-            alt="Vision University campus entrance"
-            className="absolute inset-0 h-full w-full object-cover"
-          />
-
-          <div className="absolute inset-0 bg-gradient-to-b from-[#2b0628]/70 via-[#450b36]/45 to-[#2b0628]/90" />
-
-          <div className="relative z-10 flex items-center gap-3">
-            <img
-              src={chapelLogo}
-              alt="VU Chapel logo"
-              className="h-12 w-12 rounded-xl bg-white object-contain p-1 shadow-lg sm:h-14 sm:w-14"
-            />
-            <div>
-              <p className="text-lg font-bold tracking-tight text-white">
-                VU Chapel
-              </p>
-              <p className="text-xs text-white/75">
-                Vision University
-              </p>
-            </div>
-          </div>
-
-          <div className="relative z-10 mt-16 hidden max-w-xl lg:block">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-xs font-semibold tracking-wider text-white backdrop-blur-sm">
-              <Fingerprint size={15} />
-              VISION UNIVERSITY
-            </span>
-
-            <h1 className="mt-6 text-5xl font-bold leading-tight tracking-tight text-white xl:text-6xl">
-              Your Chapel,
-              <span className="block text-pink-200">
-                Your Community.
-              </span>
-            </h1>
-
-            <p className="mt-5 max-w-lg text-lg leading-8 text-white/80">
-              A simpler way to access your chapel attendance records,
-              stay informed and remain connected to the Vision University
-              Chapel community.
-            </p>
-
-            <div className="mt-10 flex flex-wrap gap-7">
-              <div className="flex items-center gap-3">
-                <Fingerprint size={22} />
-                <span className="text-sm font-medium">Attendance tracking</span>
-              </div>
-
-              <div className="flex items-center gap-3">
-                <ShieldCheck size={22} />
-                <span className="text-sm font-medium">Secure records</span>
-              </div>
-
-              <div className="flex items-center gap-3">
-                <BookOpen size={22} />
-                <span className="text-sm font-medium">Attendance history</span>
-              </div>
-            </div>
-          </div>
-
-          <p className="relative z-10 mt-8 hidden text-xs text-white/60 lg:block">
-            A digital service of Vision University.
-          </p>
-        </section>
-
-        {/* Student login section */}
-        <section className="flex flex-1 flex-col justify-between px-6 py-12 sm:px-12 lg:px-16 lg:py-16">
-          <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center">
-            <div className="mb-8 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#fce7f3] text-[#86134f]">
-              <Fingerprint size={29} strokeWidth={1.8} />
-            </div>
-
-            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#a51c68]">
-              Student Portal
-            </p>
-
-            <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
-              Welcome to VU Chapel
-            </h2>
-
-            <p className="mt-4 text-sm leading-7 text-[#746273] sm:text-base">
-              Sign in to access your chapel attendance records, review
-              your attendance history and stay updated on upcoming services.
-            </p>
-
-            <form onSubmit={handleSubmit} className="mt-9">
-              <label
-                htmlFor="matricNumber"
-                className="mb-2 block text-sm font-semibold text-[#32102f]"
-              >
-                Matriculation Number
-              </label>
-
-              <input
-                id="matricNumber"
-                type="text"
-                value={matricNumber}
-                onChange={(event) => {
-                  setMatricNumber(event.target.value)
-                  setMessage('')
-                }}
-                placeholder="Enter your matriculation number"
-                autoComplete="username"
-                className="w-full rounded-xl border border-[#e8d8e5] bg-white px-4 py-4 text-sm text-[#32102f] outline-none transition placeholder:text-[#ad9eac] focus:border-[#a51c68] focus:ring-4 focus:ring-[#a51c68]/10"
-              />
-
-              <button
-                type="submit"
-                className="mt-5 flex w-full items-center justify-center gap-3 rounded-xl bg-gradient-to-r from-[#a51c68] to-[#4b0b42] px-6 py-4 text-sm font-bold text-white shadow-lg shadow-[#64103f]/20 transition hover:-translate-y-0.5 hover:shadow-xl"
-              >
-                Continue
-                <ArrowRight size={19} />
-              </button>
-
-              {message && (
-                <p
-                  role="status"
-                  className="mt-4 rounded-lg bg-[#fce7f3] px-4 py-3 text-sm leading-6 text-[#86134f]"
-                >
-                  {message}
-                </p>
-              )}
-            </form>
-
-            <div className="mt-12 border-t border-[#eadfe9] pt-7">
-              <p className="text-sm font-semibold">
-                Your chapel attendance, all in one place.
-              </p>
-              <p className="mt-2 text-sm leading-6 text-[#817181]">
-                Access your records and keep track of your participation
-                in university chapel services.
-              </p>
-            </div>
-          </div>
-
-          {/* Footer */}
-          <footer className="mx-auto mt-12 w-full max-w-md border-t border-[#eadfe9] pt-6">
-            <div className="flex justify-center gap-6 text-xs font-medium text-[#746273]">
-              <Link to="/workers" className="transition hover:text-[#a51c68]">
-                Protocol
-              </Link>
-              <Link to="/admin" className="transition hover:text-[#a51c68]">
-                Administrator
-              </Link>
-            </div>
-
-            <div className="mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[11px] text-[#8b7b8b]">
-              <span>© 2026 VU Chapel</span>
-              <span>Powered by <strong className="text-[#64103f]">Dash & Co.</strong></span>
-              <span className="font-semibold text-[#64103f]">FY Creatives</span>
-            </div>
-          </footer>
-        </section>
-      </main>
+    <div className="flex items-center gap-3">
+      <img
+        src={chapelLogo}
+        alt="VU Chapel logo"
+        width={56}
+        height={56}
+        className="h-14 w-14 object-contain"
+      />
+      <div>
+        <p className="text-lg font-bold leading-tight tracking-tight text-white">VU Chapel</p>
+        <p className="text-sm text-white/80">Vision University</p>
+      </div>
     </div>
   )
 }
 
+function Headline() {
+  return (
+    <h1
+      id="home-title"
+      className="mt-6 font-display text-[clamp(2.1rem,9vw,3.4rem)] font-medium leading-[1.04] tracking-[-0.02em] text-white sm:mt-8 sm:text-6xl lg:mt-14 lg:text-[clamp(3.4rem,5.3vw,5.75rem)]"
+    >
+      {HEADLINE_LINES.map((line, index) => (
+        <span key={line} className="block overflow-hidden pb-[0.1em]">
+          <span
+            className="block animate-line-rise motion-reduce:animate-none"
+            style={{ animationDelay: `${0.25 + index * 0.12}s` }}
+          >
+            {line}
+          </span>
+        </span>
+      ))}
+    </h1>
+  )
+}
+
+function StaffLinks() {
+  const linkClass =
+    'rounded-sm underline decoration-brand-300 decoration-2 underline-offset-4 transition-colors hover:text-brand-700 hover:decoration-brand-600 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-600'
+
+  return (
+    <nav aria-label="Staff sign-in" className="mt-10 border-t border-line pt-6 text-sm text-muted">
+      <p className="font-medium text-ink">Chapel staff</p>
+      <ul className="mt-2 flex flex-wrap gap-x-6 gap-y-2">
+        <li>
+          <Link to="/protocol/login" className={linkClass}>
+            Protocol officer sign-in
+          </Link>
+        </li>
+        <li>
+          <Link to="/admin/login" className={linkClass}>
+            Administrator sign-in
+          </Link>
+        </li>
+      </ul>
+    </nav>
+  )
+}
+
+function HomeFooter() {
+  return (
+    <footer className="mx-auto mt-12 w-full max-w-md text-xs text-muted">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+        <span>© 2026 VU Chapel</span>
+        <span>
+          Powered by <strong className="font-semibold text-brand-800">Dash & Co.</strong>
+        </span>
+        <span className="font-semibold text-brand-800">FY Creatives</span>
+      </div>
+    </footer>
+  )
+}
+
+export default function Home() {
+  return (
+    <main className="grid min-h-dvh bg-brand-950 lg:grid-cols-[1.15fr_1fr]">
+      {/* Stage */}
+      <section
+        aria-labelledby="home-title"
+        className="stage-glow relative isolate flex flex-col overflow-hidden bg-brand-950 text-white lg:min-h-dvh"
+      >
+        <div
+          aria-hidden="true"
+          className="stage-grain pointer-events-none absolute inset-0 -z-10 opacity-[0.1] mix-blend-overlay"
+        />
+
+        <div className="flex flex-1 flex-col px-6 pt-5 sm:px-12 sm:pt-6 lg:px-16 lg:pt-12">
+          <BrandMark />
+          <Headline />
+
+          <div className="relative mt-6 min-h-36 flex-1 sm:mt-8 sm:min-h-80 lg:min-h-80">
+            <p className="absolute bottom-12 left-0 hidden max-w-[17rem] text-base leading-7 text-white/85 sm:block lg:bottom-16">
+              Check your chapel attendance, look back through your history and see what's coming up.
+            </p>
+
+            <CampusArch className="absolute bottom-0 right-3 top-3 w-[56%] max-w-[26rem] sm:right-4 sm:top-4 sm:w-[42%] lg:right-6 lg:top-0 lg:w-[min(46%,22rem)]" />
+          </div>
+        </div>
+      </section>
+
+      {/* Student sign-in. On small screens it slides over the foot of the stage like a sheet. */}
+      <section
+        aria-labelledby="signin-title"
+        className="relative z-10 -mt-8 flex flex-col rounded-t-[2rem] bg-page px-6 pb-8 pt-8 sm:px-12 lg:mt-0 lg:rounded-none lg:px-16 lg:py-12"
+      >
+        <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center">
+          <h2
+            id="signin-title"
+            className="font-display text-3xl font-medium leading-tight tracking-[-0.01em] text-ink sm:text-4xl"
+          >
+            Student sign-in
+          </h2>
+          <p className="mt-2 max-w-[34ch] text-base leading-6 text-muted sm:mt-3 sm:leading-7">
+            Use your matriculation number to see your chapel attendance record.
+          </p>
+
+          <StudentSignIn />
+          <StaffLinks />
+        </div>
+
+        <HomeFooter />
+      </section>
+    </main>
+  )
+}
