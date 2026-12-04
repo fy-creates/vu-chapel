@@ -13,12 +13,12 @@ import { student } from '../../data/studentData'
 
 function ProfileField({ label, value, icon: Icon }) {
   return (
-    <div className="rounded-xl border border-[#eadfe9] bg-white p-4">
-      <div className="flex items-center gap-2 text-xs font-medium text-[#8b7b8b]">
+    <div className="rounded-xl border border-[#eae6f0] bg-white p-4">
+      <div className="flex items-center gap-2 text-xs font-medium text-[#6b6578]">
         <Icon size={15} />
         {label}
       </div>
-      <p className="mt-2 break-words text-sm font-semibold text-[#32102f]">
+      <p className="mt-2 break-words text-sm font-semibold text-[#1f1b2d]">
         {value || 'Not available'}
       </p>
     </div>
@@ -42,21 +42,21 @@ export default function StudentProfile() {
       />
 
       {/* Student identity card */}
-      <section className="overflow-hidden rounded-xl border border-[#eadfe9] bg-white">
-        <div className="h-28 bg-gradient-to-r from-[#450b36] via-[#86134f] to-[#a51c68]" />
+      <section className="overflow-hidden rounded-xl border border-[#eae6f0] bg-white">
+        <div className="h-28 bg-gradient-to-r from-[#2e1065] via-[#5b21b6] to-[#6d28d9]" />
 
         <div className="px-5 pb-6 sm:px-7">
           <div className="-mt-12 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div className="flex items-end gap-4">
-              <div className="flex h-24 w-24 shrink-0 items-center justify-center rounded-2xl border-4 border-white bg-[#fce7f3] text-2xl font-bold text-[#86134f] shadow-sm">
+              <div className="flex h-24 w-24 shrink-0 items-center justify-center rounded-2xl border-4 border-white bg-[#f3e8ff] text-2xl font-bold text-[#5b21b6] shadow-sm">
                 {initials}
               </div>
 
               <div className="pb-1">
-                <h2 className="text-xl font-bold text-[#32102f]">
+                <h2 className="text-xl font-bold text-[#1f1b2d]">
                   {student.fullName}
                 </h2>
-                <p className="mt-1 text-sm text-[#746273]">
+                <p className="mt-1 text-sm text-[#6b6578]">
                   {student.matricNumber}
                 </p>
               </div>
@@ -71,16 +71,16 @@ export default function StudentProfile() {
       </section>
 
       {/* Academic information */}
-      <section className="rounded-xl border border-[#eadfe9] bg-white p-5 sm:p-6">
+      <section className="rounded-xl border border-[#eae6f0] bg-white p-5 sm:p-6">
         <div className="mb-5 flex items-center gap-3">
-          <div className="rounded-xl bg-[#fce7f3] p-3 text-[#a51c68]">
+          <div className="rounded-xl bg-[#f3e8ff] p-3 text-[#6d28d9]">
             <GraduationCap size={21} />
           </div>
           <div>
-            <h2 className="font-bold text-[#32102f]">
+            <h2 className="font-bold text-[#1f1b2d]">
               Academic information
             </h2>
-            <p className="mt-1 text-xs text-[#746273]">
+            <p className="mt-1 text-xs text-[#6b6578]">
               Your registered university details
             </p>
           </div>
@@ -120,17 +120,17 @@ export default function StudentProfile() {
       </section>
 
       {/* Account information */}
-      <section className="rounded-xl border border-[#eadfe9] bg-white p-5 sm:p-6">
+      <section className="rounded-xl border border-[#eae6f0] bg-white p-5 sm:p-6">
         <div className="flex items-start gap-3">
-          <div className="rounded-xl bg-[#fce7f3] p-3 text-[#a51c68]">
+          <div className="rounded-xl bg-[#f3e8ff] p-3 text-[#6d28d9]">
             <ShieldCheck size={21} />
           </div>
 
           <div>
-            <h2 className="font-bold text-[#32102f]">
+            <h2 className="font-bold text-[#1f1b2d]">
               Account information
             </h2>
-            <p className="mt-1 text-sm leading-6 text-[#746273]">
+            <p className="mt-1 text-sm leading-6 text-[#6b6578]">
               Your profile information is maintained by the university.
               If any information is incorrect, contact the appropriate
               university administrator for assistance.
@@ -139,7 +139,7 @@ export default function StudentProfile() {
         </div>
       </section>
 
-      <p className="text-xs text-[#8b7b8b]">
+      <p className="text-xs text-[#6b6578]">
         Profile information displayed here is demonstration data.
       </p>
     </div>

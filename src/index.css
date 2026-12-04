@@ -16,6 +16,9 @@
   --color-brand-900: var(--brand-900);
   --color-brand-950: var(--brand-950);
 
+  --color-accent: var(--accent);
+  --color-lilac: var(--lilac);
+
   --color-surface: var(--surface);
   --color-page: var(--bg);
   --color-line: var(--border);
@@ -29,5 +32,43 @@
   --color-danger-soft: var(--danger-bg);
 
   --font-sans: var(--font-family-sans);
+  --font-display: var(--font-family-display);
 }
 
+/*
+  Home page entrance: one orchestrated sequence.
+  The gate "opens" (the campus photo is revealed inside the arch, settling
+  from a slight zoom) while the headline lines rise into place.
+*/
+@theme {
+  --animate-gate-open: gate-open 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+  --animate-settle: settle 2.6s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+  --animate-line-rise: line-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes gate-open {
+    from { clip-path: inset(100% 0 0 0); }
+    to { clip-path: inset(0 0 0 0); }
+  }
+
+  @keyframes settle {
+    from { transform: scale(1.14); }
+    to { transform: scale(1); }
+  }
+
+  @keyframes line-rise {
+    from { transform: translateY(105%); }
+    to { transform: translateY(0); }
+  }
+}
+
+/* Soft magenta light pooling behind the arch  */
+.stage-glow {
+  background:
+    radial-gradient(60% 55% at 78% 88%, rgb(139 92 246 / 0.34), transparent 70%),
+    radial-gradient(45% 40% at 8% 4%, rgb(221 214 254 / 0.12), transparent 70%);
+}
+
+/* Fine paper grain so the dark stage doesn't read as a flat fill */
+.stage-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}

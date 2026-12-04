@@ -101,12 +101,12 @@ export default function ProtocolDashboard() {
         </Card>
       </div>
 
-      <Card className="mb-6 border-amber-200 bg-amber-50">
+      <Card className="mb-6 border-brand-200 bg-brand-50">
         <div className="flex gap-3">
-          <AlertCircle className="mt-0.5 shrink-0 text-amber-700" size={20} />
+          <AlertCircle className="mt-0.5 shrink-0 text-brand-700" size={20} />
           <div>
-            <p className="font-semibold text-amber-900">Demo mode</p>
-            <p className="mt-1 text-sm text-amber-800">
+            <p className="font-semibold text-brand-900">Demo mode</p>
+            <p className="mt-1 text-sm text-brand-800">
               This page currently uses sample data. Live student recognition
               and attendance recording will require backend integration.
             </p>

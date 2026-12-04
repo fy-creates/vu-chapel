@@ -16,16 +16,16 @@ import {
 
 function ServiceCard({ service, upcoming }) {
   return (
-    <article className="rounded-xl border border-[#eadfe9] bg-white p-5 transition hover:border-[#d9b5ce]">
+    <article className="rounded-xl border border-[#eae6f0] bg-white p-5 transition hover:border-[#d9d1e8]">
       <div className="flex items-start justify-between gap-3">
-        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#fce7f3] text-[#a51c68]">
+        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#f3e8ff] text-[#6d28d9]">
           <CalendarDays size={21} />
         </div>
 
         <span
           className={`rounded-full px-3 py-1.5 text-xs font-semibold ${
             upcoming
-              ? 'bg-[#fce7f3] text-[#a51c68]'
+              ? 'bg-[#f3e8ff] text-[#6d28d9]'
               : 'bg-gray-100 text-gray-600'
           }`}
         >
@@ -33,36 +33,36 @@ function ServiceCard({ service, upcoming }) {
         </span>
       </div>
 
-      <h3 className="mt-5 text-base font-bold text-[#32102f]">
+      <h3 className="mt-5 text-base font-bold text-[#1f1b2d]">
         {service.title}
       </h3>
 
-      <div className="mt-4 space-y-3 text-sm text-[#746273]">
+      <div className="mt-4 space-y-3 text-sm text-[#6b6578]">
         <div className="flex items-center gap-2.5">
-          <CalendarDays size={16} className="shrink-0 text-[#a51c68]" />
+          <CalendarDays size={16} className="shrink-0 text-[#6d28d9]" />
           <span>{formatServiceDate(service.date)}</span>
         </div>
 
         <div className="flex items-center gap-2.5">
-          <Clock3 size={16} className="shrink-0 text-[#a51c68]" />
+          <Clock3 size={16} className="shrink-0 text-[#6d28d9]" />
           <span>{service.time}</span>
         </div>
 
         <div className="flex items-center gap-2.5">
-          <MapPin size={16} className="shrink-0 text-[#a51c68]" />
+          <MapPin size={16} className="shrink-0 text-[#6d28d9]" />
           <span>{service.venue}</span>
         </div>
       </div>
 
       {upcoming && (
-        <div className="mt-5 flex items-center gap-2 border-t border-[#f0e8ef] pt-4 text-xs font-medium text-[#86134f]">
+        <div className="mt-5 flex items-center gap-2 border-t border-[#eae6f0] pt-4 text-xs font-medium text-[#5b21b6]">
           <CalendarClock size={15} />
           Scheduled chapel service
         </div>
       )}
 
       {!upcoming && (
-        <div className="mt-5 flex items-center gap-2 border-t border-[#f0e8ef] pt-4 text-xs font-medium text-gray-500">
+        <div className="mt-5 flex items-center gap-2 border-t border-[#eae6f0] pt-4 text-xs font-medium text-gray-500">
           <CheckCircle2 size={15} />
           Service completed
         </div>
@@ -117,28 +117,28 @@ export default function Services() {
 
       {/* Service summary */}
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <div className="rounded-xl border border-[#eadfe9] bg-white p-5">
+        <div className="rounded-xl border border-[#eae6f0] bg-white p-5">
           <div className="flex items-center gap-3">
-            <div className="rounded-xl bg-[#fce7f3] p-3 text-[#a51c68]">
+            <div className="rounded-xl bg-[#f3e8ff] p-3 text-[#6d28d9]">
               <CalendarClock size={21} />
             </div>
             <div>
-              <p className="text-sm text-[#746273]">Upcoming services</p>
-              <p className="mt-1 text-2xl font-bold text-[#32102f]">
+              <p className="text-sm text-[#6b6578]">Upcoming services</p>
+              <p className="mt-1 text-2xl font-bold text-[#1f1b2d]">
                 {upcomingServices.length}
               </p>
             </div>
           </div>
         </div>
 
-        <div className="rounded-xl border border-[#eadfe9] bg-white p-5">
+        <div className="rounded-xl border border-[#eae6f0] bg-white p-5">
           <div className="flex items-center gap-3">
             <div className="rounded-xl bg-gray-100 p-3 text-gray-600">
               <CheckCircle2 size={21} />
             </div>
             <div>
-              <p className="text-sm text-[#746273]">Completed services</p>
-              <p className="mt-1 text-2xl font-bold text-[#32102f]">
+              <p className="text-sm text-[#6b6578]">Completed services</p>
+              <p className="mt-1 text-2xl font-bold text-[#1f1b2d]">
                 {completedServices.length}
               </p>
             </div>
@@ -157,8 +157,8 @@ export default function Services() {
               aria-pressed={activeTab === tab.value}
               className={`rounded-lg px-4 py-2.5 text-sm font-semibold transition ${
                 activeTab === tab.value
-                  ? 'bg-[#86134f] text-white'
-                  : 'border border-[#eadfe9] bg-white text-[#746273] hover:bg-[#fcf7fb]'
+                  ? 'bg-[#5b21b6] text-white'
+                  : 'border border-[#eae6f0] bg-white text-[#6b6578] hover:bg-[#faf9fc]'
               }`}
             >
               {tab.label}
@@ -173,14 +173,14 @@ export default function Services() {
       {/* Service cards */}
       <section>
         <div className="mb-4">
-          <h2 className="font-bold text-[#32102f]">
+          <h2 className="font-bold text-[#1f1b2d]">
             {activeTab === 'upcoming'
               ? 'Upcoming services'
               : activeTab === 'completed'
                 ? 'Completed services'
                 : 'All chapel services'}
           </h2>
-          <p className="mt-1 text-sm text-[#746273]">
+          <p className="mt-1 text-sm text-[#6b6578]">
             {displayedServices.length} services available
           </p>
         </div>
@@ -196,19 +196,19 @@ export default function Services() {
             ))}
           </div>
         ) : (
-          <div className="rounded-xl border border-dashed border-[#d9c8d6] bg-white px-5 py-12 text-center">
-            <CalendarDays size={30} className="mx-auto text-[#b5a4b3]" />
-            <p className="mt-3 font-semibold text-[#32102f]">
+          <div className="rounded-xl border border-dashed border-[#d9d1e8] bg-white px-5 py-12 text-center">
+            <CalendarDays size={30} className="mx-auto text-[#a39bb3]" />
+            <p className="mt-3 font-semibold text-[#1f1b2d]">
               No services available
             </p>
-            <p className="mt-1 text-sm text-[#746273]">
+            <p className="mt-1 text-sm text-[#6b6578]">
               There are currently no services in this category.
             </p>
           </div>
         )}
       </section>
 
-      <p className="text-xs text-[#8b7b8b]">
+      <p className="text-xs text-[#6b6578]">
         Service information is demonstration data and will be supplied by the
         university system when backend integration is available.
       </p>

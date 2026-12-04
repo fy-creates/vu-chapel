@@ -1,10 +1,14 @@
 import { Navigate, Outlet, useLocation } from 'react-router'
 import { useAuth } from '../../context/useAuth'
+import { DEMO_MODE } from '../../config/demo'
 import { isProtocolOfficer } from '../../context/authRoles'
 
 export default function ProtocolRoute() {
   const { user, status } = useAuth()
   const location = useLocation()
+
+  // Demo mode: let every page be viewed without signing in.
+  if (DEMO_MODE) return <Outlet />
 
   if (status === 'checking') {
     return (

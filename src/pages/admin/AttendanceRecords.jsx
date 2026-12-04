@@ -227,7 +227,7 @@ function CorrectionModal({ record, onClose, onSave }) {
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-5 p-5">
-          <div className="rounded-lg bg-amber-50 p-3 text-sm text-amber-800">
+          <div className="rounded-lg bg-brand-50 p-3 text-sm text-brand-800">
             <div className="flex gap-2">
               <AlertCircle size={18} className="shrink-0" />
               <p>

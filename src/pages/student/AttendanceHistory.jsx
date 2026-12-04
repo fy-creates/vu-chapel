@@ -17,11 +17,11 @@ import {
 
 function SummaryCard({ label, value, icon: Icon, iconClass }) {
   return (
-    <div className="rounded-xl border border-[#eadfe9] bg-white p-5">
+    <div className="rounded-xl border border-[#eae6f0] bg-white p-5">
       <div className="flex items-center justify-between">
         <div>
-          <p className="text-sm text-[#746273]">{label}</p>
-          <p className="mt-2 text-2xl font-bold text-[#32102f]">
+          <p className="text-sm text-[#6b6578]">{label}</p>
+          <p className="mt-2 text-2xl font-bold text-[#1f1b2d]">
             {value}
           </p>
         </div>
@@ -83,7 +83,7 @@ export default function AttendanceHistory() {
           label="Total services"
           value={attendanceStats.total}
           icon={ClipboardList}
-          iconClass="bg-[#fce7f3] text-[#a51c68]"
+          iconClass="bg-[#f3e8ff] text-[#6d28d9]"
         />
 
         <SummaryCard
@@ -102,13 +102,13 @@ export default function AttendanceHistory() {
       </section>
 
       {/* Records */}
-      <section className="overflow-hidden rounded-xl border border-[#eadfe9] bg-white">
-        <div className="border-b border-[#eadfe9] p-5">
+      <section className="overflow-hidden rounded-xl border border-[#eae6f0] bg-white">
+        <div className="border-b border-[#eae6f0] p-5">
           <div>
-            <h2 className="font-bold text-[#32102f]">
+            <h2 className="font-bold text-[#1f1b2d]">
               Attendance records
             </h2>
-            <p className="mt-1 text-sm text-[#746273]">
+            <p className="mt-1 text-sm text-[#6b6578]">
               {filteredServices.length} of {pastServices.length} records
             </p>
           </div>
@@ -117,7 +117,7 @@ export default function AttendanceHistory() {
             <div className="relative flex-1">
               <Search
                 size={18}
-                className="absolute left-3 top-1/2 -translate-y-1/2 text-[#9b8999]"
+                className="absolute left-3 top-1/2 -translate-y-1/2 text-[#6b6578]"
               />
               <input
                 type="search"
@@ -125,7 +125,7 @@ export default function AttendanceHistory() {
                 onChange={(event) => setSearch(event.target.value)}
                 placeholder="Search services or venue..."
                 aria-label="Search attendance records"
-                className="w-full rounded-lg border border-[#eadfe9] py-3 pl-10 pr-4 text-sm outline-none transition focus:border-[#a51c68] focus:ring-2 focus:ring-[#a51c68]/10"
+                className="w-full rounded-lg border border-[#eae6f0] py-3 pl-10 pr-4 text-sm outline-none transition focus:border-[#6d28d9] focus:ring-2 focus:ring-[#6d28d9]/10"
               />
             </div>
 
@@ -133,7 +133,7 @@ export default function AttendanceHistory() {
               value={statusFilter}
               onChange={(event) => setStatusFilter(event.target.value)}
               aria-label="Filter by attendance status"
-              className="rounded-lg border border-[#eadfe9] bg-white px-4 py-3 text-sm text-[#32102f] outline-none focus:border-[#a51c68]"
+              className="rounded-lg border border-[#eae6f0] bg-white px-4 py-3 text-sm text-[#1f1b2d] outline-none focus:border-[#6d28d9]"
             >
               <option value="all">All statuses</option>
               <option value="present">Present</option>
@@ -145,7 +145,7 @@ export default function AttendanceHistory() {
         {/* Desktop table */}
         <div className="hidden overflow-x-auto sm:block">
           <table className="w-full text-left text-sm">
-            <thead className="bg-[#fcf7fb] text-xs uppercase tracking-wide text-[#746273]">
+            <thead className="bg-[#faf9fc] text-xs uppercase tracking-wide text-[#6b6578]">
               <tr>
                 <th className="px-5 py-4 font-semibold">Service</th>
                 <th className="px-5 py-4 font-semibold">Date</th>
@@ -155,19 +155,19 @@ export default function AttendanceHistory() {
               </tr>
             </thead>
 
-            <tbody className="divide-y divide-[#f0e8ef]">
+            <tbody className="divide-y divide-[#eae6f0]">
               {filteredServices.map((service) => (
-                <tr key={service.id} className="transition hover:bg-[#fdfafd]">
-                  <td className="px-5 py-4 font-semibold text-[#32102f]">
+                <tr key={service.id} className="transition hover:bg-[#faf9fc]">
+                  <td className="px-5 py-4 font-semibold text-[#1f1b2d]">
                     {service.title}
                   </td>
-                  <td className="whitespace-nowrap px-5 py-4 text-[#746273]">
+                  <td className="whitespace-nowrap px-5 py-4 text-[#6b6578]">
                     {formatServiceDate(service.date)}
                   </td>
-                  <td className="whitespace-nowrap px-5 py-4 text-[#746273]">
+                  <td className="whitespace-nowrap px-5 py-4 text-[#6b6578]">
                     {service.time}
                   </td>
-                  <td className="px-5 py-4 text-[#746273]">
+                  <td className="px-5 py-4 text-[#6b6578]">
                     {service.venue}
                   </td>
                   <td className="px-5 py-4">
@@ -180,17 +180,17 @@ export default function AttendanceHistory() {
         </div>
 
         {/* Mobile records */}
-        <div className="divide-y divide-[#f0e8ef] sm:hidden">
+        <div className="divide-y divide-[#eae6f0] sm:hidden">
           {filteredServices.map((service) => (
             <article key={service.id} className="space-y-3 p-5">
               <div className="flex items-start justify-between gap-3">
-                <h3 className="font-semibold text-[#32102f]">
+                <h3 className="font-semibold text-[#1f1b2d]">
                   {service.title}
                 </h3>
                 <StatusBadge status={service.status} />
               </div>
 
-              <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs text-[#746273]">
+              <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs text-[#6b6578]">
                 <span className="inline-flex items-center gap-1.5">
                   <CalendarDays size={14} />
                   {formatServiceDate(service.date)}
@@ -198,18 +198,18 @@ export default function AttendanceHistory() {
                 <span>{service.time}</span>
               </div>
 
-              <p className="text-xs text-[#746273]">{service.venue}</p>
+              <p className="text-xs text-[#6b6578]">{service.venue}</p>
             </article>
           ))}
         </div>
 
         {filteredServices.length === 0 && (
           <div className="px-5 py-12 text-center">
-            <Search size={28} className="mx-auto text-[#b5a4b3]" />
-            <p className="mt-3 font-semibold text-[#32102f]">
+            <Search size={28} className="mx-auto text-[#a39bb3]" />
+            <p className="mt-3 font-semibold text-[#1f1b2d]">
               No records found
             </p>
-            <p className="mt-1 text-sm text-[#746273]">
+            <p className="mt-1 text-sm text-[#6b6578]">
               Try changing your search or attendance filter.
             </p>
             <button
@@ -218,7 +218,7 @@ export default function AttendanceHistory() {
                 setSearch('')
                 setStatusFilter('all')
               }}
-              className="mt-4 text-sm font-semibold text-[#a51c68] hover:underline"
+              className="mt-4 text-sm font-semibold text-[#6d28d9] hover:underline"
             >
               Clear filters
             </button>
@@ -226,7 +226,7 @@ export default function AttendanceHistory() {
         )}
       </section>
 
-      <p className="text-xs text-[#8b7b8b]">
+      <p className="text-xs text-[#6b6578]">
         These are demonstration records, not verified university attendance data.
       </p>
     </div>
