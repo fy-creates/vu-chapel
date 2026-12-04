@@ -10,7 +10,7 @@ export default function CampusArch({ className = '' }) {
     <div className={className}>
       <div
         aria-hidden="true"
-        className="absolute inset-0 -translate-x-3 -translate-y-3 rounded-t-full border border-hot/70 sm:-translate-x-4 sm:-translate-y-4"
+        className="absolute inset-0 -translate-x-3 -translate-y-3 rounded-t-full border border-accent/70 sm:-translate-x-4 sm:-translate-y-4"
       />
 
       <div className="absolute inset-0 animate-gate-open overflow-hidden rounded-t-full bg-brand-900 motion-reduce:animate-none">

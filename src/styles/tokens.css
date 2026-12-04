@@ -1,28 +1,28 @@
 
 :root {
-  /* Brand scale */
-  --brand-50: #fdf2f8;
-  --brand-100: #fce7f3;
-  --brand-200: #fbcfe8;
-  --brand-300: #f9a8d4;
-  --brand-400: #e879b4;
-  --brand-500: #c43d91;
-  --brand-600: #a51c68;
-  --brand-700: #86134f;
-  --brand-800: #64103f;
-  --brand-900: #450b36;
-  --brand-950: #2b0628;
+  /* Brand scale: purple. 700 is the primary, 900 the deep purple, 500 the secondary */
+  --brand-50: #faf5ff;
+  --brand-100: #f3e8ff;
+  --brand-200: #ddd6fe;
+  --brand-300: #c4b5fd;
+  --brand-400: #a78bfa;
+  --brand-500: #8b5cf6;
+  --brand-600: #7c3aed;
+  --brand-700: #6d28d9;
+  --brand-800: #5b21b6;
+  --brand-900: #4c1d95;
+  --brand-950: #2e1065;
 
   /* Neutrals */
-  --bg: #faf8fc;
+  --bg: #faf9fc;
   --surface: #ffffff;
-  --border: #e8e2f0;
-  --text: #1e1a2b;
-  --text-muted: #625a73;
+  --border: #eae6f0;
+  --text: #1f1b2d;
+  --text-muted: #6b6578;
 
-  /* Campus accents: the logo's magenta and the lilac of the university gate */
-  --hot: #ee0a70;
-  --lilac: #d8c2f2;
+  /* Light accent used for glows and outlines on the dark stage */
+  --accent: #a78bfa;
+  --lilac: #ddd6fe;
 
   /* Status */
   --success: #15803d;

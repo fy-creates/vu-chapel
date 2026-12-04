@@ -16,7 +16,7 @@
   --color-brand-900: var(--brand-900);
   --color-brand-950: var(--brand-950);
 
-  --color-hot: var(--hot);
+  --color-accent: var(--accent);
   --color-lilac: var(--lilac);
 
   --color-surface: var(--surface);
@@ -61,11 +61,11 @@
   }
 }
 
-/* Soft magenta light pooling behind the arch (the logo's colour) */
+/* Soft magenta light pooling behind the arch  */
 .stage-glow {
   background:
-    radial-gradient(60% 55% at 78% 88%, rgb(238 10 112 / 0.3), transparent 70%),
-    radial-gradient(45% 40% at 8% 4%, rgb(216 194 242 / 0.12), transparent 70%);
+    radial-gradient(60% 55% at 78% 88%, rgb(139 92 246 / 0.34), transparent 70%),
+    radial-gradient(45% 40% at 8% 4%, rgb(221 214 254 / 0.12), transparent 70%);
 }
 
 /* Fine paper grain so the dark stage doesn't read as a flat fill */

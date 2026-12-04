@@ -22,7 +22,7 @@ import {
 
 function StatCard({ label, value, description, icon: Icon, iconClass }) {
   return (
-    <div className="rounded-xl border border-[#e8e2f0] bg-white p-5">
+    <div className="rounded-xl border border-[#eae6f0] bg-white p-5">
       <div className="flex items-start justify-between">
         <div>
           <p className="text-sm font-medium text-muted">{label}</p>
@@ -74,7 +74,7 @@ export default function StudentDashboard() {
         action={
           <Link
             to="/student/profile"
-            className="inline-flex items-center gap-2 rounded-lg border border-[#e8e2f0] bg-white px-4 py-2.5 text-sm font-semibold text-ink transition hover:bg-[#f8f3fc]"
+            className="inline-flex items-center gap-2 rounded-lg border border-[#eae6f0] bg-white px-4 py-2.5 text-sm font-semibold text-ink transition hover:bg-[#faf9fc]"
           >
             <UserRound size={17} />
             My Profile
@@ -83,7 +83,7 @@ export default function StudentDashboard() {
       />
 
       {/* Student identity */}
-      <section className="flex flex-col gap-3 rounded-xl border border-[#e8e2f0] bg-white p-5 sm:flex-row sm:items-center sm:justify-between">
+      <section className="flex flex-col gap-3 rounded-xl border border-[#eae6f0] bg-white p-5 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="text-sm text-muted">Student information</p>
           <h2 className="mt-1 text-lg font-bold text-ink">
@@ -127,7 +127,7 @@ export default function StudentDashboard() {
             value={`${attendanceStats.percentage}%`}
             description="Of completed services"
             icon={ClipboardCheck}
-            iconClass="bg-[#f2e6f9] text-[#7327a5]"
+            iconClass="bg-[#f3e8ff] text-[#7c3aed]"
           />
           <StatCard
             label="Present"
@@ -155,7 +155,7 @@ export default function StudentDashboard() {
 
       {/* Attendance progress and next service */}
       <section className="grid grid-cols-1 gap-4 xl:grid-cols-2">
-        <div className="rounded-xl border border-[#e8e2f0] bg-white p-5">
+        <div className="rounded-xl border border-[#eae6f0] bg-white p-5">
           <div className="flex items-center justify-between gap-3">
             <div>
               <h2 className="font-bold text-ink">Attendance progress</h2>
@@ -163,13 +163,13 @@ export default function StudentDashboard() {
                 Your attendance across completed services.
               </p>
             </div>
-            <span className="text-2xl font-bold text-[#7327a5]">
+            <span className="text-2xl font-bold text-[#7c3aed]">
               {attendanceStats.percentage}%
             </span>
           </div>
 
           <div
-            className="mt-5 h-3 overflow-hidden rounded-full bg-[#f2e6f9]"
+            className="mt-5 h-3 overflow-hidden rounded-full bg-[#f3e8ff]"
             role="progressbar"
             aria-label="Attendance percentage"
             aria-valuenow={attendanceStats.percentage}
@@ -177,7 +177,7 @@ export default function StudentDashboard() {
             aria-valuemax={100}
           >
             <div
-              className="h-full rounded-full bg-[#7327a5] transition-all"
+              className="h-full rounded-full bg-[#7c3aed] transition-all"
               style={{ width: `${attendanceStats.percentage}%` }}
             />
           </div>
@@ -188,9 +188,9 @@ export default function StudentDashboard() {
           </div>
         </div>
 
-        <div className="rounded-xl border border-[#e8e2f0] bg-white p-5">
+        <div className="rounded-xl border border-[#eae6f0] bg-white p-5">
           <div className="flex items-center gap-2">
-            <CalendarDays size={19} className="text-[#7327a5]" />
+            <CalendarDays size={19} className="text-[#7c3aed]" />
             <h2 className="font-bold text-ink">Next chapel service</h2>
           </div>
 
@@ -215,7 +215,7 @@ export default function StudentDashboard() {
               </div>
               <Link
                 to="/student/services"
-                className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#7327a5] hover:text-[#591e80]"
+                className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#7c3aed] hover:text-[#4c1d95]"
               >
                 View all services <ArrowRight size={16} />
               </Link>
@@ -229,8 +229,8 @@ export default function StudentDashboard() {
       </section>
 
       {/* Recent attendance */}
-      <section className="overflow-hidden rounded-xl border border-[#e8e2f0] bg-white">
-        <div className="flex flex-col gap-3 border-b border-[#e8e2f0] p-5 sm:flex-row sm:items-center sm:justify-between">
+      <section className="overflow-hidden rounded-xl border border-[#eae6f0] bg-white">
+        <div className="flex flex-col gap-3 border-b border-[#eae6f0] p-5 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2 className="font-bold text-ink">Recent attendance</h2>
             <p className="mt-1 text-sm text-muted">
@@ -240,13 +240,13 @@ export default function StudentDashboard() {
 
           <Link
             to="/student/history"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-[#7327a5] hover:text-[#591e80]"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-[#7c3aed] hover:text-[#4c1d95]"
           >
             View full history <ArrowRight size={16} />
           </Link>
         </div>
 
-        <div className="divide-y divide-[#f0ebf4]">
+        <div className="divide-y divide-[#eae6f0]">
           {recentServices.map((service) => (
             <div
               key={service.id}

@@ -89,7 +89,7 @@ export default function CameraPreview() {
 
   return (
     <div className="space-y-4">
-      <div className="relative flex min-h-64 aspect-video items-center justify-center overflow-hidden rounded-xl bg-[#1e1a2b]">
+      <div className="relative flex min-h-64 aspect-video items-center justify-center overflow-hidden rounded-xl bg-[#1f1b2d]">
         {stream ? (
           <video
             ref={videoRef}
