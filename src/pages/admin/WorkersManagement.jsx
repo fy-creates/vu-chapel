@@ -325,7 +325,7 @@ export default function WorkersManagement() {
         }
       />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4 max-sm:[&>*:last-child:nth-child(odd)]:col-span-2">
         <StatCard
           label="Total accounts"
           value={accounts.length}
@@ -412,18 +412,18 @@ export default function WorkersManagement() {
 
         {filteredAccounts.length > 0 ? (
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[760px] text-left text-sm">
-              <thead className="border-b border-line bg-brand-50/70 text-xs font-semibold text-brand-900">
-                <tr>
-                  <th className="px-5 py-3.5 font-semibold">Account</th>
-                  <th className="px-5 py-3.5 font-semibold">Email</th>
-                  <th className="px-5 py-3.5 font-semibold">Role</th>
-                  <th className="px-5 py-3.5 font-semibold">Status</th>
-                  <th className="px-5 py-3.5 font-semibold">Date added</th>
-                  <th className="px-5 py-3 text-right font-semibold">Actions</th>
+            <table className="w-full md:min-w-[760px] text-left text-sm max-md:block" role="table">
+              <thead className="border-b border-line bg-brand-50/70 text-xs font-semibold text-brand-900 max-md:sr-only" role="rowgroup">
+                <tr role="row">
+                  <th className="px-5 py-3.5 font-semibold" role="columnheader">Account</th>
+                  <th className="px-5 py-3.5 font-semibold" role="columnheader">Email</th>
+                  <th className="px-5 py-3.5 font-semibold" role="columnheader">Role</th>
+                  <th className="px-5 py-3.5 font-semibold" role="columnheader">Status</th>
+                  <th className="px-5 py-3.5 font-semibold" role="columnheader">Date added</th>
+                  <th className="px-5 py-3 text-right font-semibold" role="columnheader">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-line">
+              <tbody className="divide-y divide-line max-md:block max-md:space-y-3 max-md:divide-y-0 max-md:p-3" role="rowgroup">
                 {filteredAccounts.map((account) => {
                   const initials = account.fullName
                     .split(' ')
@@ -434,8 +434,8 @@ export default function WorkersManagement() {
                     .toUpperCase()
 
                   return (
-                    <tr key={account.id} className="hover:bg-brand-50/40">
-                      <td className="px-5 py-4">
+                    <tr key={account.id} className="hover:bg-brand-50/40 max-md:block max-md:rounded-2xl max-md:border max-md:border-line max-md:bg-surface max-md:p-4 max-md:shadow-card" role="row">
+                      <td className="px-5 py-4 max-md:mb-1 max-md:block max-md:border-b max-md:border-line max-md:px-0 max-md:pb-3 max-md:pt-0" role="cell">
                         <div className="flex items-center gap-3">
                           <div className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-100 text-sm font-bold text-brand-800">
                             {initials}
@@ -448,11 +448,11 @@ export default function WorkersManagement() {
                           </div>
                         </div>
                       </td>
-                      <td className="px-5 py-4 text-muted">{account.email}</td>
-                      <td className="px-5 py-4">
+                      <td className="px-5 py-4 text-muted max-md:flex max-md:items-center max-md:justify-between max-md:gap-4 max-md:px-0 max-md:py-2 max-md:text-right max-md:before:text-left max-md:before:text-xs max-md:before:font-semibold max-md:before:text-muted max-md:before:content-[attr(data-label)]" role="cell" data-label="Email">{account.email}</td>
+                      <td className="px-5 py-4 max-md:flex max-md:items-center max-md:justify-between max-md:gap-4 max-md:px-0 max-md:py-2 max-md:text-right max-md:before:text-left max-md:before:text-xs max-md:before:font-semibold max-md:before:text-muted max-md:before:content-[attr(data-label)]" role="cell" data-label="Role">
                         <Badge variant="primary">{account.role}</Badge>
                       </td>
-                      <td className="px-5 py-4">
+                      <td className="px-5 py-4 max-md:flex max-md:items-center max-md:justify-between max-md:gap-4 max-md:px-0 max-md:py-2 max-md:text-right max-md:before:text-left max-md:before:text-xs max-md:before:font-semibold max-md:before:text-muted max-md:before:content-[attr(data-label)]" role="cell" data-label="Status">
                         <Badge
                           variant={
                             account.status === 'Active' ? 'success' : 'danger'
@@ -461,10 +461,10 @@ export default function WorkersManagement() {
                           {account.status}
                         </Badge>
                       </td>
-                      <td className="px-5 py-4 text-muted">
+                      <td className="px-5 py-4 text-muted max-md:flex max-md:items-center max-md:justify-between max-md:gap-4 max-md:px-0 max-md:py-2 max-md:text-right max-md:before:text-left max-md:before:text-xs max-md:before:font-semibold max-md:before:text-muted max-md:before:content-[attr(data-label)]" role="cell" data-label="Date added">
                         {account.dateAdded || '—'}
                       </td>
-                      <td className="px-5 py-4">
+                      <td className="px-5 py-4 max-md:flex max-md:items-center max-md:justify-between max-md:gap-4 max-md:px-0 max-md:py-2 max-md:text-right max-md:before:text-left max-md:before:text-xs max-md:before:font-semibold max-md:before:text-muted max-md:before:content-[attr(data-label)] max-md:justify-end max-md:before:content-none" role="cell" data-label="Actions">
                         <div className="flex items-center justify-end gap-2">
                           <Button
                             size="sm"

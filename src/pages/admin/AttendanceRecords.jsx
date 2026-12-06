@@ -405,7 +405,7 @@ export default function AttendanceRecords() {
         description="View student attendance and manage attendance record corrections."
       />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4 max-sm:[&>*:last-child:nth-child(odd)]:col-span-2">
         <StatCard
           label="Total records"
           value={records.length}
@@ -501,25 +501,25 @@ export default function AttendanceRecords() {
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[850px] text-left">
-            <thead>
-              <tr className="border-b border-line bg-brand-50/70 text-xs font-semibold text-brand-900">
-                <th className="px-3 py-3.5 font-semibold">Student</th>
-                <th className="px-3 py-3.5 font-semibold">Service</th>
-                <th className="px-3 py-3.5 font-semibold">Date</th>
-                <th className="px-3 py-3.5 font-semibold">Status</th>
-                <th className="px-3 py-3.5 font-semibold">Recorded time</th>
-                <th className="px-3 py-3 text-right font-semibold">Actions</th>
+          <table className="w-full md:min-w-[850px] text-left max-md:block" role="table">
+            <thead className="max-md:sr-only" role="rowgroup">
+              <tr className="border-b border-line bg-brand-50/70 text-xs font-semibold text-brand-900" role="row">
+                <th className="px-3 py-3.5 font-semibold" role="columnheader">Student</th>
+                <th className="px-3 py-3.5 font-semibold" role="columnheader">Service</th>
+                <th className="px-3 py-3.5 font-semibold" role="columnheader">Date</th>
+                <th className="px-3 py-3.5 font-semibold" role="columnheader">Status</th>
+                <th className="px-3 py-3.5 font-semibold" role="columnheader">Recorded time</th>
+                <th className="px-3 py-3 text-right font-semibold" role="columnheader">Actions</th>
               </tr>
             </thead>
 
-            <tbody>
+            <tbody className="max-md:block max-md:space-y-3 max-md:divide-y-0 max-md:p-3" role="rowgroup">
               {filteredRecords.map((record) => (
                 <tr
                   key={record.id}
-                  className="border-b border-line last:border-0 hover:bg-page/70"
-                >
-                  <td className="px-3 py-4">
+                  className="border-b border-line last:border-0 hover:bg-page/70 max-md:block max-md:rounded-2xl max-md:border max-md:border-line max-md:bg-surface max-md:p-4 max-md:shadow-card"
+                 role="row">
+                  <td className="px-3 py-4 max-md:mb-1 max-md:block max-md:border-b max-md:border-line max-md:px-0 max-md:pb-3 max-md:pt-0" role="cell">
                     <p className="text-sm font-semibold text-ink">
                       {record.studentName}
                     </p>
@@ -528,7 +528,7 @@ export default function AttendanceRecords() {
                     </p>
                   </td>
 
-                  <td className="px-3 py-4">
+                  <td className="px-3 py-4 max-md:flex max-md:items-center max-md:justify-between max-md:gap-4 max-md:px-0 max-md:py-2 max-md:text-right max-md:before:text-left max-md:before:text-xs max-md:before:font-semibold max-md:before:text-muted max-md:before:content-[attr(data-label)]" role="cell" data-label="Service">
                     <p className="text-sm font-medium text-ink">
                       {record.serviceTitle}
                     </p>
@@ -537,19 +537,19 @@ export default function AttendanceRecords() {
                     </p>
                   </td>
 
-                  <td className="px-3 py-4 text-sm text-muted">
+                  <td className="px-3 py-4 text-sm text-muted max-md:flex max-md:items-center max-md:justify-between max-md:gap-4 max-md:px-0 max-md:py-2 max-md:text-right max-md:before:text-left max-md:before:text-xs max-md:before:font-semibold max-md:before:text-muted max-md:before:content-[attr(data-label)]" role="cell" data-label="Date">
                     {formatDate(record.serviceDate)}
                   </td>
 
-                  <td className="px-3 py-4">
+                  <td className="px-3 py-4 max-md:flex max-md:items-center max-md:justify-between max-md:gap-4 max-md:px-0 max-md:py-2 max-md:text-right max-md:before:text-left max-md:before:text-xs max-md:before:font-semibold max-md:before:text-muted max-md:before:content-[attr(data-label)]" role="cell" data-label="Status">
                     <StatusBadge status={record.status} />
                   </td>
 
-                  <td className="px-3 py-4 text-sm text-muted">
+                  <td className="px-3 py-4 text-sm text-muted max-md:flex max-md:items-center max-md:justify-between max-md:gap-4 max-md:px-0 max-md:py-2 max-md:text-right max-md:before:text-left max-md:before:text-xs max-md:before:font-semibold max-md:before:text-muted max-md:before:content-[attr(data-label)]" role="cell" data-label="Recorded time">
                     {record.timeRecorded || '—'}
                   </td>
 
-                  <td className="px-3 py-4">
+                  <td className="px-3 py-4 max-md:flex max-md:items-center max-md:justify-between max-md:gap-4 max-md:px-0 max-md:py-2 max-md:text-right max-md:before:text-left max-md:before:text-xs max-md:before:font-semibold max-md:before:text-muted max-md:before:content-[attr(data-label)] max-md:justify-end max-md:before:content-none" role="cell" data-label="Actions">
                     <div className="flex justify-end gap-1">
                       <button
                         type="button"
@@ -574,8 +574,8 @@ export default function AttendanceRecords() {
               ))}
 
               {filteredRecords.length === 0 && (
-                <tr>
-                  <td colSpan={6} className="px-3 py-12 text-center">
+                <tr className="max-md:block max-md:rounded-2xl max-md:border max-md:border-line max-md:bg-surface max-md:p-4 max-md:shadow-card" role="row">
+                  <td colSpan={6} className="px-3 py-12 text-center max-md:block" role="cell">
                     <ClipboardList
                       size={30}
                       className="mx-auto text-muted"

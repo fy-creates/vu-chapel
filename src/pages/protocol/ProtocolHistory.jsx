@@ -146,39 +146,39 @@ export default function ProtocolHistory() {
         </div>
 
         <div className="hidden overflow-x-auto sm:block">
-          <table className="w-full text-left text-sm">
-            <thead className="border-b border-line bg-brand-50/70 text-xs font-semibold text-brand-900">
-              <tr>
-                <th className="px-5 py-4 font-semibold">Service</th>
-                <th className="px-5 py-4 font-semibold">Date</th>
-                <th className="px-5 py-4 font-semibold">Attendance window</th>
-                <th className="px-5 py-4 font-semibold">Students recorded</th>
-                <th className="px-5 py-4 font-semibold">Status</th>
+          <table className="w-full text-left text-sm max-md:block" role="table">
+            <thead className="border-b border-line bg-brand-50/70 text-xs font-semibold text-brand-900 max-md:sr-only" role="rowgroup">
+              <tr role="row">
+                <th className="px-5 py-4 font-semibold" role="columnheader">Service</th>
+                <th className="px-5 py-4 font-semibold" role="columnheader">Date</th>
+                <th className="px-5 py-4 font-semibold" role="columnheader">Attendance window</th>
+                <th className="px-5 py-4 font-semibold" role="columnheader">Students recorded</th>
+                <th className="px-5 py-4 font-semibold" role="columnheader">Status</th>
               </tr>
             </thead>
 
-            <tbody className="divide-y divide-line">
+            <tbody className="divide-y divide-line max-md:block max-md:space-y-3 max-md:divide-y-0 max-md:p-3" role="rowgroup">
               {filteredRecords.map((service) => (
-                <tr key={service.id} className="transition hover:bg-page/60">
-                  <td className="px-5 py-4">
+                <tr key={service.id} className="transition hover:bg-page/60 max-md:block max-md:rounded-2xl max-md:border max-md:border-line max-md:bg-surface max-md:p-4 max-md:shadow-card" role="row">
+                  <td className="px-5 py-4 max-md:mb-1 max-md:block max-md:border-b max-md:border-line max-md:px-0 max-md:pb-3 max-md:pt-0" role="cell">
                     <p className="font-semibold text-ink">{service.title}</p>
                     <p className="mt-1 text-xs text-muted">{service.serviceType}</p>
                     <p className="mt-1 text-xs text-muted">{service.venue}</p>
                   </td>
 
-                  <td className="whitespace-nowrap px-5 py-4 text-muted">
+                  <td className="whitespace-nowrap px-5 py-4 text-muted max-md:flex max-md:items-center max-md:justify-between max-md:gap-4 max-md:px-0 max-md:py-2 max-md:text-right max-md:before:text-left max-md:before:text-xs max-md:before:font-semibold max-md:before:text-muted max-md:before:content-[attr(data-label)]" role="cell" data-label="Date">
                     {formatProtocolDate(service.date)}
                   </td>
 
-                  <td className="px-5 py-4">
+                  <td className="px-5 py-4 max-md:flex max-md:items-center max-md:justify-between max-md:gap-4 max-md:px-0 max-md:py-2 max-md:text-right max-md:before:text-left max-md:before:text-xs max-md:before:font-semibold max-md:before:text-muted max-md:before:content-[attr(data-label)]" role="cell" data-label="Attendance window">
                     <AttendanceWindow service={service} />
                   </td>
 
-                  <td className="px-5 py-4 font-semibold text-ink">
+                  <td className="px-5 py-4 font-semibold text-ink max-md:flex max-md:items-center max-md:justify-between max-md:gap-4 max-md:px-0 max-md:py-2 max-md:text-right max-md:before:text-left max-md:before:text-xs max-md:before:font-semibold max-md:before:text-muted max-md:before:content-[attr(data-label)]" role="cell" data-label="Students recorded">
                     {service.studentsRecorded.toLocaleString('en-NG')}
                   </td>
 
-                  <td className="px-5 py-4">
+                  <td className="px-5 py-4 max-md:flex max-md:items-center max-md:justify-between max-md:gap-4 max-md:px-0 max-md:py-2 max-md:text-right max-md:before:text-left max-md:before:text-xs max-md:before:font-semibold max-md:before:text-muted max-md:before:content-[attr(data-label)]" role="cell" data-label="Status">
                     <CompletedBadge />
                   </td>
                 </tr>

@@ -194,7 +194,7 @@ export default function StudentDashboard() {
       </section>
 
       {/* Counts */}
-      <section aria-label="Attendance counts" className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+      <section aria-label="Attendance counts" className="grid grid-cols-2 gap-4 sm:grid-cols-3 max-sm:[&>*:last-child:nth-child(odd)]:col-span-2">
         <StatCard
           label="Present"
           value={attendanceStats.present}

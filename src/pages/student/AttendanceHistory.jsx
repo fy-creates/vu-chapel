@@ -144,33 +144,33 @@ export default function AttendanceHistory() {
 
         {/* Desktop table */}
         <div className="hidden overflow-x-auto sm:block">
-          <table className="w-full text-left text-sm">
-            <thead className="border-b border-line bg-brand-50/70 text-xs font-semibold text-brand-900">
-              <tr>
-                <th className="px-5 py-4 font-semibold">Service</th>
-                <th className="px-5 py-4 font-semibold">Date</th>
-                <th className="px-5 py-4 font-semibold">Time</th>
-                <th className="px-5 py-4 font-semibold">Venue</th>
-                <th className="px-5 py-4 font-semibold">Status</th>
+          <table className="w-full text-left text-sm max-md:block" role="table">
+            <thead className="border-b border-line bg-brand-50/70 text-xs font-semibold text-brand-900 max-md:sr-only" role="rowgroup">
+              <tr role="row">
+                <th className="px-5 py-4 font-semibold" role="columnheader">Service</th>
+                <th className="px-5 py-4 font-semibold" role="columnheader">Date</th>
+                <th className="px-5 py-4 font-semibold" role="columnheader">Time</th>
+                <th className="px-5 py-4 font-semibold" role="columnheader">Venue</th>
+                <th className="px-5 py-4 font-semibold" role="columnheader">Status</th>
               </tr>
             </thead>
 
-            <tbody className="divide-y divide-[#eae6f0]">
+            <tbody className="divide-y divide-[#eae6f0] max-md:block max-md:space-y-3 max-md:divide-y-0 max-md:p-3" role="rowgroup">
               {filteredServices.map((service) => (
-                <tr key={service.id} className="transition hover:bg-[#faf9fc]">
-                  <td className="px-5 py-4 font-semibold text-[#1f1b2d]">
+                <tr key={service.id} className="transition hover:bg-[#faf9fc] max-md:block max-md:rounded-2xl max-md:border max-md:border-line max-md:bg-surface max-md:p-4 max-md:shadow-card" role="row">
+                  <td className="px-5 py-4 font-semibold text-[#1f1b2d] max-md:mb-1 max-md:block max-md:border-b max-md:border-line max-md:px-0 max-md:pb-3 max-md:pt-0" role="cell">
                     {service.title}
                   </td>
-                  <td className="whitespace-nowrap px-5 py-4 text-[#6b6578]">
+                  <td className="whitespace-nowrap px-5 py-4 text-[#6b6578] max-md:flex max-md:items-center max-md:justify-between max-md:gap-4 max-md:px-0 max-md:py-2 max-md:text-right max-md:before:text-left max-md:before:text-xs max-md:before:font-semibold max-md:before:text-muted max-md:before:content-[attr(data-label)]" role="cell" data-label="Date">
                     {formatServiceDate(service.date)}
                   </td>
-                  <td className="whitespace-nowrap px-5 py-4 text-[#6b6578]">
+                  <td className="whitespace-nowrap px-5 py-4 text-[#6b6578] max-md:flex max-md:items-center max-md:justify-between max-md:gap-4 max-md:px-0 max-md:py-2 max-md:text-right max-md:before:text-left max-md:before:text-xs max-md:before:font-semibold max-md:before:text-muted max-md:before:content-[attr(data-label)]" role="cell" data-label="Time">
                     {service.time}
                   </td>
-                  <td className="px-5 py-4 text-[#6b6578]">
+                  <td className="px-5 py-4 text-[#6b6578] max-md:flex max-md:items-center max-md:justify-between max-md:gap-4 max-md:px-0 max-md:py-2 max-md:text-right max-md:before:text-left max-md:before:text-xs max-md:before:font-semibold max-md:before:text-muted max-md:before:content-[attr(data-label)]" role="cell" data-label="Venue">
                     {service.venue}
                   </td>
-                  <td className="px-5 py-4">
+                  <td className="px-5 py-4 max-md:flex max-md:items-center max-md:justify-between max-md:gap-4 max-md:px-0 max-md:py-2 max-md:text-right max-md:before:text-left max-md:before:text-xs max-md:before:font-semibold max-md:before:text-muted max-md:before:content-[attr(data-label)]" role="cell" data-label="Status">
                     <StatusBadge status={service.status} />
                   </td>
                 </tr>

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router'
+import SiteFooter from '../../components/shared/SiteFooter'
 import {
   ArrowRight,
   LockKeyhole,
@@ -181,9 +182,7 @@ export default function AdminLogin() {
           </Link>
         </div>
 
-        <footer className="mt-8 text-center text-xs text-muted">
-          © 2026 VU Chapel · FY Creatives
-        </footer>
+        <SiteFooter className="mt-8" />
       </div>
     </main>
   )

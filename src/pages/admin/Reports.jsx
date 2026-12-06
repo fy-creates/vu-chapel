@@ -159,7 +159,7 @@ export default function Reports() {
         }
       />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4 max-sm:[&>*:last-child:nth-child(odd)]:col-span-2">
         <StatCard
           label="Attendance records"
           value={filteredRecords.length}
@@ -277,30 +277,30 @@ export default function Reports() {
 
         {serviceSummary.length ? (
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[620px] text-left text-sm">
-              <thead className="border-b border-line bg-brand-50/70 text-xs font-semibold text-brand-900">
-                <tr>
-                  <th className="px-5 py-3.5 font-semibold">Service</th>
-                  <th className="px-5 py-3.5 font-semibold">Date</th>
-                  <th className="px-5 py-3.5 font-semibold">Present</th>
-                  <th className="px-5 py-3.5 font-semibold">Absent</th>
-                  <th className="px-5 py-3.5 font-semibold">Total</th>
+            <table className="w-full md:min-w-[620px] text-left text-sm max-md:block" role="table">
+              <thead className="border-b border-line bg-brand-50/70 text-xs font-semibold text-brand-900 max-md:sr-only" role="rowgroup">
+                <tr role="row">
+                  <th className="px-5 py-3.5 font-semibold" role="columnheader">Service</th>
+                  <th className="px-5 py-3.5 font-semibold" role="columnheader">Date</th>
+                  <th className="px-5 py-3.5 font-semibold" role="columnheader">Present</th>
+                  <th className="px-5 py-3.5 font-semibold" role="columnheader">Absent</th>
+                  <th className="px-5 py-3.5 font-semibold" role="columnheader">Total</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-line">
+              <tbody className="divide-y divide-line max-md:block max-md:space-y-3 max-md:divide-y-0 max-md:p-3" role="rowgroup">
                 {serviceSummary.map((item) => (
-                  <tr key={item.id} className="transition-colors hover:bg-brand-50/40">
-                    <td className="px-5 py-4 font-medium text-ink">
+                  <tr key={item.id} className="transition-colors hover:bg-brand-50/40 max-md:block max-md:rounded-2xl max-md:border max-md:border-line max-md:bg-surface max-md:p-4 max-md:shadow-card" role="row">
+                    <td className="px-5 py-4 font-medium text-ink max-md:mb-1 max-md:block max-md:border-b max-md:border-line max-md:px-0 max-md:pb-3 max-md:pt-0" role="cell">
                       {item.title}
                     </td>
-                    <td className="px-5 py-4 text-muted">{item.date}</td>
-                    <td className="px-5 py-4">
+                    <td className="px-5 py-4 text-muted max-md:flex max-md:items-center max-md:justify-between max-md:gap-4 max-md:px-0 max-md:py-2 max-md:text-right max-md:before:text-left max-md:before:text-xs max-md:before:font-semibold max-md:before:text-muted max-md:before:content-[attr(data-label)]" role="cell" data-label="Date">{item.date}</td>
+                    <td className="px-5 py-4 max-md:flex max-md:items-center max-md:justify-between max-md:gap-4 max-md:px-0 max-md:py-2 max-md:text-right max-md:before:text-left max-md:before:text-xs max-md:before:font-semibold max-md:before:text-muted max-md:before:content-[attr(data-label)]" role="cell" data-label="Present">
                       <Badge variant="success">{item.present}</Badge>
                     </td>
-                    <td className="px-5 py-4">
+                    <td className="px-5 py-4 max-md:flex max-md:items-center max-md:justify-between max-md:gap-4 max-md:px-0 max-md:py-2 max-md:text-right max-md:before:text-left max-md:before:text-xs max-md:before:font-semibold max-md:before:text-muted max-md:before:content-[attr(data-label)]" role="cell" data-label="Absent">
                       <Badge variant="danger">{item.absent}</Badge>
                     </td>
-                    <td className="px-5 py-4 font-semibold text-ink">
+                    <td className="px-5 py-4 font-semibold text-ink max-md:flex max-md:items-center max-md:justify-between max-md:gap-4 max-md:px-0 max-md:py-2 max-md:text-right max-md:before:text-left max-md:before:text-xs max-md:before:font-semibold max-md:before:text-muted max-md:before:content-[attr(data-label)]" role="cell" data-label="Total">
                       {item.present + item.absent}
                     </td>
                   </tr>
@@ -325,24 +325,24 @@ export default function Reports() {
 
         {facultySummary.length ? (
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[480px] text-left text-sm">
-              <thead className="border-b border-line bg-brand-50/70 text-xs font-semibold text-brand-900">
-                <tr>
-                  <th className="px-5 py-3.5 font-semibold">Faculty</th>
-                  <th className="px-5 py-3.5 font-semibold">Present</th>
-                  <th className="px-5 py-3.5 font-semibold">Absent</th>
-                  <th className="px-5 py-3.5 font-semibold">Total</th>
+            <table className="w-full md:min-w-[480px] text-left text-sm max-md:block" role="table">
+              <thead className="border-b border-line bg-brand-50/70 text-xs font-semibold text-brand-900 max-md:sr-only" role="rowgroup">
+                <tr role="row">
+                  <th className="px-5 py-3.5 font-semibold" role="columnheader">Faculty</th>
+                  <th className="px-5 py-3.5 font-semibold" role="columnheader">Present</th>
+                  <th className="px-5 py-3.5 font-semibold" role="columnheader">Absent</th>
+                  <th className="px-5 py-3.5 font-semibold" role="columnheader">Total</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-line">
+              <tbody className="divide-y divide-line max-md:block max-md:space-y-3 max-md:divide-y-0 max-md:p-3" role="rowgroup">
                 {facultySummary.map((item) => (
-                  <tr key={item.faculty} className="transition-colors hover:bg-brand-50/40">
-                    <td className="px-5 py-4 font-medium text-ink">
+                  <tr key={item.faculty} className="transition-colors hover:bg-brand-50/40 max-md:block max-md:rounded-2xl max-md:border max-md:border-line max-md:bg-surface max-md:p-4 max-md:shadow-card" role="row">
+                    <td className="px-5 py-4 font-medium text-ink max-md:mb-1 max-md:block max-md:border-b max-md:border-line max-md:px-0 max-md:pb-3 max-md:pt-0" role="cell">
                       {item.faculty}
                     </td>
-                    <td className="px-5 py-4">{item.present}</td>
-                    <td className="px-5 py-4">{item.absent}</td>
-                    <td className="px-5 py-4 font-semibold">
+                    <td className="px-5 py-4 max-md:flex max-md:items-center max-md:justify-between max-md:gap-4 max-md:px-0 max-md:py-2 max-md:text-right max-md:before:text-left max-md:before:text-xs max-md:before:font-semibold max-md:before:text-muted max-md:before:content-[attr(data-label)]" role="cell" data-label="Present">{item.present}</td>
+                    <td className="px-5 py-4 max-md:flex max-md:items-center max-md:justify-between max-md:gap-4 max-md:px-0 max-md:py-2 max-md:text-right max-md:before:text-left max-md:before:text-xs max-md:before:font-semibold max-md:before:text-muted max-md:before:content-[attr(data-label)]" role="cell" data-label="Absent">{item.absent}</td>
+                    <td className="px-5 py-4 font-semibold max-md:flex max-md:items-center max-md:justify-between max-md:gap-4 max-md:px-0 max-md:py-2 max-md:text-right max-md:before:text-left max-md:before:text-xs max-md:before:font-semibold max-md:before:text-muted max-md:before:content-[attr(data-label)]" role="cell" data-label="Total">
                       {item.present + item.absent}
                     </td>
                   </tr>
