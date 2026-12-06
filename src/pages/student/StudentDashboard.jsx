@@ -90,7 +90,7 @@ function NextServiceTicket({ service }) {
   if (!service) {
     return (
       <section className="rounded-2xl border border-line bg-surface p-5 shadow-card">
-        <h2 className="font-bold text-ink">Next chapel service</h2>
+        <h2 className="font-display text-xl font-medium tracking-[-0.01em] text-ink">Next chapel service</h2>
         <p className="mt-3 text-sm text-muted">
           No upcoming chapel service has been scheduled.
         </p>
@@ -194,7 +194,7 @@ export default function StudentDashboard() {
       </section>
 
       {/* Counts */}
-      <section aria-label="Attendance counts" className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+      <section aria-label="Attendance counts" className="grid grid-cols-2 gap-4 sm:grid-cols-3 max-sm:[&>*:last-child:nth-child(odd)]:col-span-2">
         <StatCard
           label="Present"
           value={attendanceStats.present}

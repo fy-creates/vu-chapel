@@ -1,7 +1,8 @@
-
 import { useState } from 'react'
 import { Outlet } from 'react-router'
+
 import Sidebar from '../components/shared/Sidebar'
+import SiteFooter from '../components/shared/SiteFooter'
 import Topbar from '../components/shared/Topbar'
 
 export default function PortalLayout({
@@ -22,15 +23,19 @@ export default function PortalLayout({
         onLogout={onLogout}
       />
 
-      <div className="min-h-screen lg:pl-64">
+      <div className="flex min-h-screen flex-col lg:pl-64">
         <Topbar
           user={user}
+          portalTitle={title}
+          items={items}
           onMenuClick={() => setSidebarOpen(true)}
         />
 
-        <main className="mx-auto w-full max-w-[1600px] p-4 sm:p-6 lg:p-8">
+        <main className="mx-auto w-full max-w-[1600px] flex-1 p-4 sm:p-6 lg:p-8">
           <Outlet />
         </main>
+
+        <SiteFooter className="px-4 pb-6 pt-2 sm:px-6 lg:px-8" />
       </div>
     </div>
   )

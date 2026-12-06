@@ -18,17 +18,17 @@ export default function StatCard({
   trend,
 }) {
   return (
-    <div className="rounded-2xl border border-line bg-surface p-5 shadow-card">
+    <div className="rounded-2xl border border-line bg-surface p-4 shadow-card sm:p-5">
       <div className="flex items-start justify-between gap-3">
-        <p className="text-sm font-semibold text-ink">{label}</p>
+        <p className="text-xs font-semibold text-ink sm:text-sm">{label}</p>
         <span
-          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${TONES[tone] || TONES.brand}`}
+          className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full sm:h-9 sm:w-9 ${TONES[tone] || TONES.brand}`}
         >
           <Icon size={18} strokeWidth={1.9} aria-hidden="true" />
         </span>
       </div>
 
-      <p className="mt-4 font-display text-4xl font-medium leading-none tracking-[-0.02em] tabular-nums text-ink">
+      <p className="mt-3 font-display text-3xl sm:mt-4 sm:text-4xl font-medium leading-none tracking-[-0.02em] tabular-nums text-ink">
         {value}
       </p>
 

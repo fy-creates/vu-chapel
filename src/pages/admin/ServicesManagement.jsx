@@ -126,7 +126,7 @@ function ServiceForm({
     <Card className="mb-6">
       <div className="mb-5 flex items-start justify-between gap-3">
         <div>
-          <h2 className="font-bold text-ink">
+          <h2 className="font-display text-xl font-medium tracking-[-0.01em] text-ink">
             {initialValues.id ? 'Edit chapel service' : 'Create chapel service'}
           </h2>
           <p className="mt-1 text-sm text-muted">
@@ -179,7 +179,7 @@ function ServiceForm({
               value={form.serviceType}
               onChange={updateField}
               required
-              className="w-full rounded-lg border border-line bg-white px-3 py-2.5 text-sm text-ink"
+              className="w-full rounded-xl border border-line bg-white px-3 py-2.5 text-sm text-ink"
             >
               <option value="">Select service type</option>
               {serviceTypes.map((type) => (
@@ -381,7 +381,7 @@ export default function ServicesManagement() {
       <Card padding="p-0">
         <div className="flex flex-col gap-3 border-b border-line p-5 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="font-bold text-ink">All services</h2>
+            <h2 className="font-display text-xl font-medium tracking-[-0.01em] text-ink">All services</h2>
             <p className="mt-1 text-xs text-muted">
               {visibleServices.length} service
               {visibleServices.length === 1 ? '' : 's'} displayed
@@ -393,7 +393,7 @@ export default function ServicesManagement() {
             <select
               value={filter}
               onChange={(event) => setFilter(event.target.value)}
-              className="rounded-lg border border-line bg-white px-3 py-2 text-sm text-ink"
+              className="rounded-xl border border-line bg-white px-3 py-2 text-sm text-ink"
             >
               {['All', 'Scheduled', 'Completed', 'Cancelled'].map((item) => (
                 <option key={item} value={item}>{item}</option>

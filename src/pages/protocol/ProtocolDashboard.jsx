@@ -118,7 +118,7 @@ export default function ProtocolDashboard() {
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="mb-2 flex items-center gap-2">
-              <h2 className="font-bold text-ink">Attendance session</h2>
+              <h2 className="font-display text-xl font-medium tracking-[-0.01em] text-ink">Attendance session</h2>
               {currentSession.state === 'open' ? (
                 <Badge variant="success">Open now</Badge>
               ) : currentSession.state === 'upcoming' ? (
@@ -172,7 +172,7 @@ export default function ProtocolDashboard() {
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="font-semibold text-ink">Upcoming Services</h2>
+            <h2 className="font-display text-xl font-medium tracking-[-0.01em] text-ink">Upcoming Services</h2>
             <CalendarDays size={19} className="text-muted" />
           </div>
 
@@ -208,7 +208,7 @@ export default function ProtocolDashboard() {
 
         <Card>
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="font-semibold text-ink">Recent Scan Activity</h2>
+            <h2 className="font-display text-xl font-medium tracking-[-0.01em] text-ink">Recent Scan Activity</h2>
             <Clock3 size={19} className="text-muted" />
           </div>
 

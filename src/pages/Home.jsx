@@ -2,20 +2,15 @@ import { Link } from 'react-router'
 
 import CampusArch from '../components/home/CampusArch'
 import StudentSignIn from '../components/home/StudentSignIn'
-import chapelLogo from '../assets/vu-chapel-logo.webp'
+import Logo3D from '../components/shared/Logo3D'
+import SiteFooter from '../components/shared/SiteFooter'
 
 const HEADLINE_LINES = ['Every service', 'you attend,', 'on the record.']
 
 function BrandMark() {
   return (
     <div className="flex items-center gap-3">
-      <img
-        src={chapelLogo}
-        alt="VU Chapel logo"
-        width={56}
-        height={56}
-        className="h-14 w-14 object-contain"
-      />
+      <Logo3D size={68} />
       <div>
         <p className="text-lg font-bold leading-tight tracking-tight text-white">VU Chapel</p>
         <p className="text-sm text-white/80">Vision University</p>
@@ -67,20 +62,6 @@ function StaffLinks() {
   )
 }
 
-function HomeFooter() {
-  return (
-    <footer className="mx-auto mt-12 w-full max-w-md text-xs text-muted">
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-        <span>© 2026 VU Chapel</span>
-        <span>
-          Powered by <strong className="font-semibold text-brand-800">Dash & Co.</strong>
-        </span>
-        <span className="font-semibold text-brand-800">FY Creatives</span>
-      </div>
-    </footer>
-  )
-}
-
 export default function Home() {
   return (
     <main className="grid min-h-dvh bg-brand-950 lg:grid-cols-[1.15fr_1fr]">
@@ -128,7 +109,7 @@ export default function Home() {
           <StaffLinks />
         </div>
 
-        <HomeFooter />
+        <SiteFooter className="mt-12" />
       </section>
     </main>
   )

@@ -1,7 +1,7 @@
 import { NavLink } from 'react-router'
 import { LogOut, X } from 'lucide-react'
 
-import chapelLogo from '../../assets/vu-chapel-logo.webp'
+import Logo3D from './Logo3D'
 
 export default function Sidebar({
   title,
@@ -31,15 +31,9 @@ export default function Sidebar({
           ${open ? 'translate-x-0' : '-translate-x-full'}
         `}
       >
-        <div className="flex h-20 items-center justify-between px-5">
+        <div className="flex h-28 items-center justify-between px-5">
           <div className="flex items-center gap-3">
-            <img
-              src={chapelLogo}
-              alt=""
-              width={44}
-              height={44}
-              className="h-11 w-11 object-contain"
-            />
+            <Logo3D size={60} />
             <div className="min-w-0">
               <p className="truncate text-base font-bold leading-tight tracking-tight">
                 VU Chapel

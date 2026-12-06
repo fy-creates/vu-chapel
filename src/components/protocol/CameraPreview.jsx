@@ -89,7 +89,7 @@ export default function CameraPreview() {
 
   return (
     <div className="space-y-4">
-      <div className="relative flex min-h-64 aspect-video items-center justify-center overflow-hidden rounded-xl bg-[#1f1b2d]">
+      <div className="relative flex min-h-64 aspect-video items-center justify-center overflow-hidden rounded-2xl bg-brand-950">
         {stream ? (
           <video
             ref={videoRef}
@@ -110,6 +110,14 @@ export default function CameraPreview() {
           </div>
         )}
 
+        {/* Framing guide: where a face should sit */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-6 sm:inset-10">
+          <span className="absolute left-0 top-0 h-8 w-8 rounded-tl-2xl border-l-2 border-t-2 border-brand-300" />
+          <span className="absolute right-0 top-0 h-8 w-8 rounded-tr-2xl border-r-2 border-t-2 border-brand-300" />
+          <span className="absolute bottom-0 left-0 h-8 w-8 rounded-bl-2xl border-b-2 border-l-2 border-brand-300" />
+          <span className="absolute bottom-0 right-0 h-8 w-8 rounded-br-2xl border-b-2 border-r-2 border-brand-300" />
+        </div>
+
         {stream && (
           <div className="absolute left-3 top-3 flex items-center gap-2 rounded-full bg-black/60 px-3 py-1.5 text-xs font-medium text-white">
             <span className="h-2 w-2 rounded-full bg-green-400" />
@@ -121,7 +129,7 @@ export default function CameraPreview() {
       {error && (
         <div
           role="alert"
-          className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700"
+          className="rounded-xl border border-danger/25 bg-danger-soft p-3 text-sm text-danger"
         >
           {error}
         </div>

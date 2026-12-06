@@ -54,7 +54,7 @@ export default function SystemSettings() {
               <Building2 size={21} />
             </div>
             <div>
-              <h2 className="font-semibold text-ink">Institution information</h2>
+              <h2 className="font-display text-xl font-medium tracking-[-0.01em] text-ink">Institution information</h2>
               <p className="text-sm text-muted">
                 General identity and academic information.
               </p>
@@ -104,7 +104,7 @@ export default function SystemSettings() {
               <Clock3 size={21} />
             </div>
             <div>
-              <h2 className="font-semibold text-ink">Regional settings</h2>
+              <h2 className="font-display text-xl font-medium tracking-[-0.01em] text-ink">Regional settings</h2>
               <p className="text-sm text-muted">
                 Set the timezone used when displaying dates and times.
               </p>
@@ -123,7 +123,7 @@ export default function SystemSettings() {
               name="timezone"
               value={settings.timezone}
               onChange={updateField}
-              className="w-full rounded-lg border border-line bg-white px-3.5 py-2.5 text-sm text-ink outline-none focus:border-brand-500"
+              className="w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm text-ink outline-none focus:border-brand-500"
             >
               <option value="Africa/Lagos">Africa/Lagos (WAT, UTC+1)</option>
               <option value="UTC">UTC</option>
@@ -138,7 +138,7 @@ export default function SystemSettings() {
               <ShieldCheck size={21} />
             </div>
             <div>
-              <h2 className="font-semibold text-ink">Security and access</h2>
+              <h2 className="font-display text-xl font-medium tracking-[-0.01em] text-ink">Security and access</h2>
               <p className="text-sm text-muted">
                 Important access-control responsibilities.
               </p>

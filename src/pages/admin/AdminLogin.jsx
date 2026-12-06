@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router'
+import SiteFooter from '../../components/shared/SiteFooter'
 import {
   ArrowRight,
   LockKeyhole,
@@ -58,7 +59,7 @@ export default function AdminLogin() {
             <ShieldCheck size={34} strokeWidth={1.8} />
           </div>
 
-          <p className="mt-6 text-xs font-bold uppercase tracking-[0.18em] text-brand-700">
+          <p className="mt-6 text-sm font-semibold text-brand-700">
             VU Chapel
           </p>
           <h1 className="mt-2 text-3xl font-bold tracking-tight text-ink">
@@ -75,7 +76,7 @@ export default function AdminLogin() {
               <ShieldCheck size={21} />
             </div>
             <div>
-              <h2 className="font-semibold text-ink">Administrator sign in</h2>
+              <h2 className="font-display text-xl font-medium tracking-[-0.01em] text-ink">Administrator sign in</h2>
               <p className="text-xs text-muted">Restricted access</p>
             </div>
           </div>
@@ -181,9 +182,7 @@ export default function AdminLogin() {
           </Link>
         </div>
 
-        <footer className="mt-8 text-center text-xs text-muted">
-          © 2026 VU Chapel · FY Creatives
-        </footer>
+        <SiteFooter className="mt-8" />
       </div>
     </main>
   )

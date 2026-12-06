@@ -92,7 +92,7 @@ function AttendanceChart() {
     <section className="rounded-2xl border border-line bg-surface shadow-card p-5">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h2 className="font-semibold text-ink">
+          <h2 className="font-display text-xl font-medium tracking-[-0.01em] text-ink">
             Attendance Overview
           </h2>
           <p className="mt-1 text-xs text-muted">
@@ -140,7 +140,7 @@ function FacultyAttendance() {
   return (
     <section className="rounded-2xl border border-line bg-surface shadow-card p-5">
       <div>
-        <h2 className="font-semibold text-ink">
+        <h2 className="font-display text-xl font-medium tracking-[-0.01em] text-ink">
           Attendance by Faculty
         </h2>
         <p className="mt-1 text-xs text-muted">
@@ -177,7 +177,7 @@ function ActiveService() {
   return (
     <section className="rounded-2xl border border-line bg-surface shadow-card p-5">
       <div className="flex items-center justify-between">
-        <h2 className="font-semibold text-ink">
+        <h2 className="font-display text-xl font-medium tracking-[-0.01em] text-ink">
           Chapel Service
         </h2>
         <span className="rounded-full bg-success-soft px-2.5 py-1 text-xs font-semibold text-success">
@@ -227,7 +227,7 @@ function RecentActivity() {
     <section className="rounded-2xl border border-line bg-surface shadow-card">
       <div className="flex items-center justify-between border-b border-line p-5">
         <div>
-          <h2 className="font-semibold text-ink">
+          <h2 className="font-display text-xl font-medium tracking-[-0.01em] text-ink">
             Recent Chapel Activities
           </h2>
           <p className="mt-1 text-xs text-muted">
@@ -299,7 +299,7 @@ function QuickActions() {
 
   return (
     <section className="rounded-2xl border border-line bg-surface shadow-card p-5">
-      <h2 className="font-semibold text-ink">
+      <h2 className="font-display text-xl font-medium tracking-[-0.01em] text-ink">
         Quick Actions
       </h2>
 
@@ -343,7 +343,7 @@ export default function AdminDashboard() {
         description="Overview of chapel attendance and university activities."
       />
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-4 sm:grid-cols-2 xl:grid-cols-4 max-sm:[&>*:last-child:nth-child(odd)]:col-span-2">
         {stats.map((item) => (
           <StatCard
             key={item.label}
