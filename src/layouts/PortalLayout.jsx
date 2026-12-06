@@ -8,6 +8,7 @@ export default function PortalLayout({
   title,
   items,
   user,
+  onLogout,
 }) {
   const [sidebarOpen, setSidebarOpen] = useState(false)
 
@@ -18,6 +19,7 @@ export default function PortalLayout({
         items={items}
         open={sidebarOpen}
         onClose={() => setSidebarOpen(false)}
+        onLogout={onLogout}
       />
 
       <div className="min-h-screen lg:pl-64">
