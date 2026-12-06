@@ -90,7 +90,7 @@ function NextServiceTicket({ service }) {
   if (!service) {
     return (
       <section className="rounded-2xl border border-line bg-surface p-5 shadow-card">
-        <h2 className="font-bold text-ink">Next chapel service</h2>
+        <h2 className="font-display text-xl font-medium tracking-[-0.01em] text-ink">Next chapel service</h2>
         <p className="mt-3 text-sm text-muted">
           No upcoming chapel service has been scheduled.
         </p>

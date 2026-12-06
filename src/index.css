@@ -44,10 +44,15 @@
   /* Soft purple-tinted elevation for cards */
   --shadow-card: 0 1px 2px rgb(46 16 101 / 0.05), 0 14px 30px -18px rgb(46 16 101 / 0.22);
 
+  --animate-result-in: result-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-ring-fill: ring-fill 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
   --animate-gate-open: gate-open 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
   --animate-settle: settle 2.6s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
   --animate-line-rise: line-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes result-in {
+    from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  }
 
   @keyframes ring-fill {
     from { stroke-dashoffset: var(--ring-circumference); }

@@ -12,6 +12,7 @@ import {
 } from 'lucide-react'
 
 import PageHeader from '../../components/shared/PageHeader'
+import StatCard from '../../components/ui/StatCard'
 import Card from '../../components/ui/Card'
 import Badge from '../../components/ui/Badge'
 import Button from '../../components/ui/Button'
@@ -121,7 +122,7 @@ function AccountForm({ account, accounts, onClose, onSave }) {
                 name="role"
                 value={form.role}
                 onChange={updateField}
-                className="w-full rounded-lg border border-line bg-white px-3.5 py-2.5 text-sm text-ink outline-none focus:border-brand-500"
+                className="w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm text-ink outline-none focus:border-brand-500"
               >
                 <option value="Protocol Officer">Protocol Officer</option>
                 <option value="Administrator">Administrator</option>
@@ -137,7 +138,7 @@ function AccountForm({ account, accounts, onClose, onSave }) {
                 name="status"
                 value={form.status}
                 onChange={updateField}
-                className="w-full rounded-lg border border-line bg-white px-3.5 py-2.5 text-sm text-ink outline-none focus:border-brand-500"
+                className="w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm text-ink outline-none focus:border-brand-500"
               >
                 <option value="Active">Active</option>
                 <option value="Inactive">Inactive</option>
@@ -184,21 +185,6 @@ function AccountForm({ account, accounts, onClose, onSave }) {
         </form>
       </div>
     </div>
-  )
-}
-
-function StatCard({ title, value, description, icon: Icon }) {
-  return (
-    <Card className="flex items-start justify-between gap-4">
-      <div>
-        <p className="text-sm font-medium text-muted">{title}</p>
-        <p className="mt-2 text-2xl font-bold text-ink">{value}</p>
-        <p className="mt-1 text-xs text-muted">{description}</p>
-      </div>
-      <div className="rounded-xl bg-brand-50 p-3 text-brand-700">
-        <Icon size={21} />
-      </div>
-    </Card>
   )
 }
 
@@ -341,25 +327,25 @@ export default function WorkersManagement() {
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
-          title="Total accounts"
+          label="Total accounts"
           value={accounts.length}
           description="Registered account profiles"
           icon={Users}
         />
         <StatCard
-          title="Active accounts"
+          label="Active accounts"
           value={activeCount}
           description="Accounts marked active"
           icon={UserCheck}
         />
         <StatCard
-          title="Protocol officers"
+          label="Protocol officers"
           value={protocolCount}
           description="Protocol access profiles"
           icon={ShieldCheck}
         />
         <StatCard
-          title="Administrators"
+          label="Administrators"
           value={adminCount}
           description="Administrator profiles"
           icon={KeyRound}
@@ -385,7 +371,7 @@ export default function WorkersManagement() {
               onChange={(event) => setSearch(event.target.value)}
               placeholder="Search name, email or ID..."
               aria-label="Search accounts"
-              className="w-full rounded-lg border border-line bg-white py-2.5 pl-10 pr-3 text-sm text-ink outline-none focus:border-brand-500"
+              className="w-full rounded-xl border border-line bg-white py-2.5 pl-10 pr-3 text-sm text-ink outline-none focus:border-brand-500"
             />
           </div>
 
@@ -393,7 +379,7 @@ export default function WorkersManagement() {
             value={roleFilter}
             onChange={(event) => setRoleFilter(event.target.value)}
             aria-label="Filter by role"
-            className="rounded-lg border border-line bg-white px-3 py-2.5 text-sm text-ink outline-none"
+            className="rounded-xl border border-line bg-white px-3 py-2.5 text-sm text-ink outline-none"
           >
             <option value="All">All roles</option>
             <option value="Protocol Officer">Protocol Officer</option>
@@ -404,7 +390,7 @@ export default function WorkersManagement() {
             value={statusFilter}
             onChange={(event) => setStatusFilter(event.target.value)}
             aria-label="Filter by status"
-            className="rounded-lg border border-line bg-white px-3 py-2.5 text-sm text-ink outline-none"
+            className="rounded-xl border border-line bg-white px-3 py-2.5 text-sm text-ink outline-none"
           >
             <option value="All">All statuses</option>
             <option value="Active">Active</option>
@@ -416,7 +402,7 @@ export default function WorkersManagement() {
       <Card padding="p-0" className="overflow-hidden">
         <div className="flex flex-col gap-1 border-b border-line px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="font-semibold text-ink">Account directory</h2>
+            <h2 className="font-display text-xl font-medium tracking-[-0.01em] text-ink">Account directory</h2>
             <p className="mt-1 text-xs text-muted">
               {filteredAccounts.length} of {accounts.length} accounts
             </p>
@@ -427,13 +413,13 @@ export default function WorkersManagement() {
         {filteredAccounts.length > 0 ? (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[760px] text-left text-sm">
-              <thead className="bg-page text-xs uppercase tracking-wide text-muted">
+              <thead className="border-b border-line bg-brand-50/70 text-xs font-semibold text-brand-900">
                 <tr>
-                  <th className="px-5 py-3 font-semibold">Account</th>
-                  <th className="px-5 py-3 font-semibold">Email</th>
-                  <th className="px-5 py-3 font-semibold">Role</th>
-                  <th className="px-5 py-3 font-semibold">Status</th>
-                  <th className="px-5 py-3 font-semibold">Date added</th>
+                  <th className="px-5 py-3.5 font-semibold">Account</th>
+                  <th className="px-5 py-3.5 font-semibold">Email</th>
+                  <th className="px-5 py-3.5 font-semibold">Role</th>
+                  <th className="px-5 py-3.5 font-semibold">Status</th>
+                  <th className="px-5 py-3.5 font-semibold">Date added</th>
                   <th className="px-5 py-3 text-right font-semibold">Actions</th>
                 </tr>
               </thead>

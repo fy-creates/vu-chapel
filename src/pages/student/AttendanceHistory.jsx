@@ -145,7 +145,7 @@ export default function AttendanceHistory() {
         {/* Desktop table */}
         <div className="hidden overflow-x-auto sm:block">
           <table className="w-full text-left text-sm">
-            <thead className="bg-[#faf9fc] text-xs uppercase tracking-wide text-[#6b6578]">
+            <thead className="border-b border-line bg-brand-50/70 text-xs font-semibold text-brand-900">
               <tr>
                 <th className="px-5 py-4 font-semibold">Service</th>
                 <th className="px-5 py-4 font-semibold">Date</th>

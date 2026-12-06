@@ -12,6 +12,7 @@ import {
 } from 'lucide-react'
 
 import PageHeader from '../../components/shared/PageHeader'
+import StatCard from '../../components/ui/StatCard'
 import Card from '../../components/ui/Card'
 import Badge from '../../components/ui/Badge'
 import Button from '../../components/ui/Button'
@@ -140,7 +141,7 @@ function StudentForm({ student, onClose, onSave, students }) {
                 name="level"
                 value={form.level}
                 onChange={updateField}
-                className="w-full rounded-lg border border-line bg-white px-3.5 py-2.5 text-sm text-ink outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+                className="w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm text-ink outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-600/15"
               >
                 {levels.map((level) => (
                   <option key={level} value={level}>
@@ -159,7 +160,7 @@ function StudentForm({ student, onClose, onSave, students }) {
                 name="status"
                 value={form.status}
                 onChange={updateField}
-                className="w-full rounded-lg border border-line bg-white px-3.5 py-2.5 text-sm text-ink outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+                className="w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm text-ink outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-600/15"
               >
                 <option value="Active">Active</option>
                 <option value="Inactive">Inactive</option>
@@ -184,21 +185,6 @@ function StudentForm({ student, onClose, onSave, students }) {
         </form>
       </div>
     </div>
-  )
-}
-
-function StatCard({ title, value, icon: Icon, description }) {
-  return (
-    <Card className="flex items-start justify-between gap-4">
-      <div>
-        <p className="text-sm font-medium text-muted">{title}</p>
-        <p className="mt-2 text-2xl font-bold text-ink">{value}</p>
-        <p className="mt-1 text-xs text-muted">{description}</p>
-      </div>
-      <div className="rounded-xl bg-brand-50 p-3 text-brand-700">
-        <Icon size={21} />
-      </div>
-    </Card>
   )
 }
 
@@ -319,19 +305,19 @@ export default function StudentsManagement() {
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         <StatCard
-          title="Total students"
+          label="Total students"
           value={students.length}
           description="Registered student records"
           icon={Users}
         />
         <StatCard
-          title="Active accounts"
+          label="Active accounts"
           value={activeCount}
           description="Students with active accounts"
           icon={UserCheck}
         />
         <StatCard
-          title="Inactive accounts"
+          label="Inactive accounts"
           value={inactiveCount}
           description="Students with inactive accounts"
           icon={UserX}
@@ -351,7 +337,7 @@ export default function StudentsManagement() {
               onChange={(event) => setSearch(event.target.value)}
               placeholder="Search name, matric number..."
               aria-label="Search students"
-              className="w-full rounded-lg border border-line bg-white py-2.5 pl-10 pr-3 text-sm text-ink outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+              className="w-full rounded-xl border border-line bg-white py-2.5 pl-10 pr-3 text-sm text-ink outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-600/15"
             />
           </div>
 
@@ -359,7 +345,7 @@ export default function StudentsManagement() {
             value={departmentFilter}
             onChange={(event) => setDepartmentFilter(event.target.value)}
             aria-label="Filter by department"
-            className="rounded-lg border border-line bg-white px-3 py-2.5 text-sm text-ink outline-none focus:border-brand-500"
+            className="rounded-xl border border-line bg-white px-3 py-2.5 text-sm text-ink outline-none focus:border-brand-500"
           >
             <option value="All">All departments</option>
             {departments.map((department) => (
@@ -373,7 +359,7 @@ export default function StudentsManagement() {
             value={levelFilter}
             onChange={(event) => setLevelFilter(event.target.value)}
             aria-label="Filter by level"
-            className="rounded-lg border border-line bg-white px-3 py-2.5 text-sm text-ink outline-none focus:border-brand-500"
+            className="rounded-xl border border-line bg-white px-3 py-2.5 text-sm text-ink outline-none focus:border-brand-500"
           >
             <option value="All">All levels</option>
             {levels.map((level) => (
@@ -387,7 +373,7 @@ export default function StudentsManagement() {
             value={statusFilter}
             onChange={(event) => setStatusFilter(event.target.value)}
             aria-label="Filter by account status"
-            className="rounded-lg border border-line bg-white px-3 py-2.5 text-sm text-ink outline-none focus:border-brand-500"
+            className="rounded-xl border border-line bg-white px-3 py-2.5 text-sm text-ink outline-none focus:border-brand-500"
           >
             <option value="All">All statuses</option>
             <option value="Active">Active</option>
@@ -399,7 +385,7 @@ export default function StudentsManagement() {
       <Card padding="p-0" className="overflow-hidden">
         <div className="flex flex-col gap-1 border-b border-line px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="font-semibold text-ink">Student directory</h2>
+            <h2 className="font-display text-xl font-medium tracking-[-0.01em] text-ink">Student directory</h2>
             <p className="mt-1 text-xs text-muted">
               {filteredStudents.length} of {students.length} students
             </p>
@@ -410,13 +396,13 @@ export default function StudentsManagement() {
         {filteredStudents.length > 0 ? (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[760px] text-left text-sm">
-              <thead className="bg-page text-xs uppercase tracking-wide text-muted">
+              <thead className="border-b border-line bg-brand-50/70 text-xs font-semibold text-brand-900">
                 <tr>
-                  <th className="px-5 py-3 font-semibold">Student</th>
-                  <th className="px-5 py-3 font-semibold">Matric number</th>
-                  <th className="px-5 py-3 font-semibold">Department</th>
-                  <th className="px-5 py-3 font-semibold">Level</th>
-                  <th className="px-5 py-3 font-semibold">Status</th>
+                  <th className="px-5 py-3.5 font-semibold">Student</th>
+                  <th className="px-5 py-3.5 font-semibold">Matric number</th>
+                  <th className="px-5 py-3.5 font-semibold">Department</th>
+                  <th className="px-5 py-3.5 font-semibold">Level</th>
+                  <th className="px-5 py-3.5 font-semibold">Status</th>
                   <th className="px-5 py-3 text-right font-semibold">Actions</th>
                 </tr>
               </thead>

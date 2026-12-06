@@ -16,6 +16,7 @@ import {
 } from 'lucide-react'
 
 import PageHeader from '../../components/shared/PageHeader'
+import StatCard from '../../components/ui/StatCard'
 import Card from '../../components/ui/Card'
 import Badge from '../../components/ui/Badge'
 import Button from '../../components/ui/Button'
@@ -51,22 +52,6 @@ function StatusBadge({ status }) {
     <Badge variant={status === 'present' ? 'success' : 'danger'}>
       {status === 'present' ? 'Present' : 'Absent'}
     </Badge>
-  )
-}
-
-function StatCard({ title, value, description, icon: Icon }) {
-  return (
-    <Card className="flex items-start justify-between gap-4">
-      <div>
-        <p className="text-sm font-medium text-muted">{title}</p>
-        <p className="mt-2 text-2xl font-bold text-ink">{value}</p>
-        <p className="mt-1 text-xs text-muted">{description}</p>
-      </div>
-
-      <div className="rounded-xl bg-brand-50 p-3 text-brand-700">
-        <Icon size={21} />
-      </div>
-    </Card>
   )
 }
 
@@ -257,7 +242,7 @@ function CorrectionModal({ record, onClose, onSave }) {
               id="correctedStatus"
               value={status}
               onChange={(event) => setStatus(event.target.value)}
-              className="w-full rounded-lg border border-line bg-white px-3.5 py-2.5 text-sm text-ink outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+              className="w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm text-ink outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-600/15"
             >
               <option value="present">Present</option>
               <option value="absent">Absent</option>
@@ -279,7 +264,7 @@ function CorrectionModal({ record, onClose, onSave }) {
               placeholder="Explain why this attendance record needs correction..."
               rows={4}
               required
-              className="w-full rounded-lg border border-line bg-white px-3.5 py-2.5 text-sm text-ink outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+              className="w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm text-ink outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-600/15"
             />
           </div>
 
@@ -422,28 +407,28 @@ export default function AttendanceRecords() {
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
-          title="Total records"
+          label="Total records"
           value={records.length}
           description="All recorded service attendance"
           icon={ClipboardList}
         />
 
         <StatCard
-          title="Present"
+          label="Present"
           value={presentCount}
           description="Students marked present"
           icon={CheckCircle2}
         />
 
         <StatCard
-          title="Absent"
+          label="Absent"
           value={absentCount}
           description="Students marked absent"
           icon={XCircle}
         />
 
         <StatCard
-          title="Attendance rate"
+          label="Attendance rate"
           value={`${attendanceRate}%`}
           description="Present records against total"
           icon={CalendarDays}
@@ -452,7 +437,7 @@ export default function AttendanceRecords() {
 
       <Card className="space-y-4">
         <div>
-          <h2 className="font-semibold text-ink">Attendance records</h2>
+          <h2 className="font-display text-xl font-medium tracking-[-0.01em] text-ink">Attendance records</h2>
           <p className="mt-1 text-sm text-muted">
             Search, filter and review student attendance records.
           </p>
@@ -469,14 +454,14 @@ export default function AttendanceRecords() {
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               placeholder="Search student or record..."
-              className="w-full rounded-lg border border-line bg-white py-2.5 pl-10 pr-3 text-sm text-ink outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+              className="w-full rounded-xl border border-line bg-white py-2.5 pl-10 pr-3 text-sm text-ink outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-600/15"
             />
           </div>
 
           <select
             value={serviceFilter}
             onChange={(event) => setServiceFilter(event.target.value)}
-            className="w-full rounded-lg border border-line bg-white px-3 py-2.5 text-sm text-ink outline-none focus:border-brand-500"
+            className="w-full rounded-xl border border-line bg-white px-3 py-2.5 text-sm text-ink outline-none focus:border-brand-500"
           >
             <option value="All">All services</option>
             {services.map((service) => (
@@ -489,7 +474,7 @@ export default function AttendanceRecords() {
           <select
             value={statusFilter}
             onChange={(event) => setStatusFilter(event.target.value)}
-            className="w-full rounded-lg border border-line bg-white px-3 py-2.5 text-sm text-ink outline-none focus:border-brand-500"
+            className="w-full rounded-xl border border-line bg-white px-3 py-2.5 text-sm text-ink outline-none focus:border-brand-500"
           >
             <option value="All">All statuses</option>
             <option value="present">Present</option>
@@ -501,7 +486,7 @@ export default function AttendanceRecords() {
             value={dateFilter}
             onChange={(event) => setDateFilter(event.target.value)}
             aria-label="Filter by service date"
-            className="w-full rounded-lg border border-line bg-white px-3 py-2.5 text-sm text-ink outline-none focus:border-brand-500"
+            className="w-full rounded-xl border border-line bg-white px-3 py-2.5 text-sm text-ink outline-none focus:border-brand-500"
           />
         </div>
 
@@ -518,12 +503,12 @@ export default function AttendanceRecords() {
         <div className="overflow-x-auto">
           <table className="w-full min-w-[850px] text-left">
             <thead>
-              <tr className="border-b border-line text-xs uppercase tracking-wide text-muted">
-                <th className="px-3 py-3 font-semibold">Student</th>
-                <th className="px-3 py-3 font-semibold">Service</th>
-                <th className="px-3 py-3 font-semibold">Date</th>
-                <th className="px-3 py-3 font-semibold">Status</th>
-                <th className="px-3 py-3 font-semibold">Recorded time</th>
+              <tr className="border-b border-line bg-brand-50/70 text-xs font-semibold text-brand-900">
+                <th className="px-3 py-3.5 font-semibold">Student</th>
+                <th className="px-3 py-3.5 font-semibold">Service</th>
+                <th className="px-3 py-3.5 font-semibold">Date</th>
+                <th className="px-3 py-3.5 font-semibold">Status</th>
+                <th className="px-3 py-3.5 font-semibold">Recorded time</th>
                 <th className="px-3 py-3 text-right font-semibold">Actions</th>
               </tr>
             </thead>
@@ -616,7 +601,7 @@ export default function AttendanceRecords() {
           </div>
 
           <div>
-            <h2 className="font-semibold text-ink">
+            <h2 className="font-display text-xl font-medium tracking-[-0.01em] text-ink">
               Correction audit history
             </h2>
             <p className="mt-1 text-sm text-muted">

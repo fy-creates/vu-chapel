@@ -109,7 +109,7 @@ export default function ProtocolHistory() {
       <section className="overflow-hidden rounded-2xl border border-line bg-surface shadow-card">
         <div className="border-b border-line p-5">
           <div>
-            <h2 className="font-bold text-ink">Completed sessions</h2>
+            <h2 className="font-display text-xl font-medium tracking-[-0.01em] text-ink">Completed sessions</h2>
             <p className="mt-1 text-sm text-muted">
               Showing {filteredRecords.length} of {protocolHistoryRecords.length} sessions
             </p>
@@ -127,7 +127,7 @@ export default function ProtocolHistory() {
                 onChange={(event) => setSearch(event.target.value)}
                 placeholder="Search service or venue..."
                 aria-label="Search attendance sessions"
-                className="w-full rounded-lg border border-line bg-white py-3 pl-10 pr-4 text-sm text-ink outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-500/10"
+                className="w-full rounded-xl border border-line bg-white py-3 pl-10 pr-4 text-sm text-ink outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-500/10"
               />
             </div>
 
@@ -135,7 +135,7 @@ export default function ProtocolHistory() {
               value={serviceType}
               onChange={(event) => setServiceType(event.target.value)}
               aria-label="Filter by service type"
-              className="rounded-lg border border-line bg-white px-4 py-3 text-sm text-ink outline-none focus:border-brand-500"
+              className="rounded-xl border border-line bg-white px-4 py-3 text-sm text-ink outline-none focus:border-brand-500"
             >
               <option value="all">All service types</option>
               <option value="Sunday Service">Sunday Service</option>
@@ -147,7 +147,7 @@ export default function ProtocolHistory() {
 
         <div className="hidden overflow-x-auto sm:block">
           <table className="w-full text-left text-sm">
-            <thead className="bg-page text-xs uppercase tracking-wide text-muted">
+            <thead className="border-b border-line bg-brand-50/70 text-xs font-semibold text-brand-900">
               <tr>
                 <th className="px-5 py-4 font-semibold">Service</th>
                 <th className="px-5 py-4 font-semibold">Date</th>
