@@ -6,7 +6,7 @@ export default function Topbar({
   user = { name: 'User', role: 'Portal User' },
 }) {
   return (
-    <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-line bg-surface/95 px-4 backdrop-blur sm:px-6">
+    <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-line bg-page/85 px-4 backdrop-blur-md sm:px-6">
       <div className="flex items-center gap-3">
         <button
           type="button"
@@ -17,7 +17,7 @@ export default function Topbar({
           <Menu size={21} />
         </button>
 
-        <div className="hidden items-center gap-2 rounded-lg border border-line bg-page px-3 py-2 sm:flex">
+        <div className="hidden items-center gap-2 rounded-xl border border-line bg-surface px-3 py-2 sm:flex">
           <Search size={17} className="text-muted" />
           <span className="text-sm text-muted">Search...</span>
         </div>
@@ -36,7 +36,7 @@ export default function Topbar({
         <div className="h-8 border-l border-line" />
 
         <div className="flex items-center gap-2">
-          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-100 text-sm font-bold text-brand-800">
+          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-brand-800 text-sm font-bold text-white">
             {user.name?.charAt(0).toUpperCase() || 'U'}
           </div>
 

@@ -103,7 +103,7 @@ export default function ProtocolLogin() {
                     setMessage('')
                   }}
                   placeholder="Enter your assigned email"
-                  className="w-full rounded-xl border border-line bg-white py-3 pl-11 pr-4 text-sm text-ink outline-none transition placeholder:text-muted focus:border-brand-500 focus:ring-4 focus:ring-brand-100"
+                  className="w-full rounded-2xl border border-line bg-surface shadow-card py-3 pl-11 pr-4 text-sm text-ink outline-none transition placeholder:text-muted focus:border-brand-500 focus:ring-4 focus:ring-brand-100"
                   required
                 />
               </div>
@@ -131,7 +131,7 @@ export default function ProtocolLogin() {
                     setMessage('')
                   }}
                   placeholder="Enter your password"
-                  className="w-full rounded-xl border border-line bg-white py-3 pl-11 pr-4 text-sm text-ink outline-none transition placeholder:text-muted focus:border-brand-500 focus:ring-4 focus:ring-brand-100"
+                  className="w-full rounded-2xl border border-line bg-surface shadow-card py-3 pl-11 pr-4 text-sm text-ink outline-none transition placeholder:text-muted focus:border-brand-500 focus:ring-4 focus:ring-brand-100"
                   required
                 />
               </div>

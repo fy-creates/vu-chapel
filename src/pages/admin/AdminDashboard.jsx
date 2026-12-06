@@ -14,6 +14,7 @@ import {
 } from 'lucide-react'
 import { Link } from 'react-router'
 import PageHeader from '../../components/shared/PageHeader'
+import StatCard from '../../components/ui/StatCard'
 
 const stats = [
   {
@@ -84,38 +85,11 @@ const activities = [
   },
 ]
 
-function StatCard({ item }) {
-  const Icon = item.icon
-
-  return (
-    <div className="rounded-xl border border-line bg-surface p-5">
-      <div className="flex items-center justify-between">
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
-          <Icon size={21} />
-        </div>
-        <span className="text-xs font-semibold text-success">
-          {item.change}
-        </span>
-      </div>
-
-      <p className="mt-5 text-2xl font-bold tracking-tight text-ink">
-        {item.value}
-      </p>
-
-      <p className="mt-1 text-sm font-semibold text-ink">
-        {item.label}
-      </p>
-
-      <p className="mt-1 text-xs text-muted">
-        {item.description}
-      </p>
-    </div>
-  )
-}
-
 function AttendanceChart() {
+  const peak = Math.max(...attendanceData.map((item) => item.value))
+
   return (
-    <section className="rounded-xl border border-line bg-surface p-5">
+    <section className="rounded-2xl border border-line bg-surface shadow-card p-5">
       <div className="flex items-start justify-between gap-3">
         <div>
           <h2 className="font-semibold text-ink">
@@ -140,11 +114,18 @@ function AttendanceChart() {
             key={item.day}
             className="flex h-full flex-1 flex-col items-center justify-end gap-2"
           >
-            <div className="flex w-full flex-1 items-end">
+            <div className="flex w-full flex-1 flex-col items-center justify-end">
+              {item.value === peak && (
+                <span className="mb-1 text-xs font-semibold text-brand-800">{item.value}%</span>
+              )}
               <div
-                className="w-full rounded-t-md bg-brand-500 transition-colors hover:bg-brand-700"
+                className={`w-full rounded-t-xl transition-colors ${
+                  item.value === peak
+                    ? 'bg-brand-700'
+                    : 'bg-brand-200 hover:bg-brand-400'
+                }`}
                 style={{ height: `${item.value}%` }}
-                title={`${item.value}%`}
+                title={`${item.day}: ${item.value}%`}
               />
             </div>
             <span className="text-xs text-muted">{item.day}</span>
@@ -157,7 +138,7 @@ function AttendanceChart() {
 
 function FacultyAttendance() {
   return (
-    <section className="rounded-xl border border-line bg-surface p-5">
+    <section className="rounded-2xl border border-line bg-surface shadow-card p-5">
       <div>
         <h2 className="font-semibold text-ink">
           Attendance by Faculty
@@ -194,7 +175,7 @@ function FacultyAttendance() {
 
 function ActiveService() {
   return (
-    <section className="rounded-xl border border-line bg-surface p-5">
+    <section className="rounded-2xl border border-line bg-surface shadow-card p-5">
       <div className="flex items-center justify-between">
         <h2 className="font-semibold text-ink">
           Chapel Service
@@ -243,7 +224,7 @@ function ActiveService() {
 
 function RecentActivity() {
   return (
-    <section className="rounded-xl border border-line bg-surface">
+    <section className="rounded-2xl border border-line bg-surface shadow-card">
       <div className="flex items-center justify-between border-b border-line p-5">
         <div>
           <h2 className="font-semibold text-ink">
@@ -317,7 +298,7 @@ function QuickActions() {
   ]
 
   return (
-    <section className="rounded-xl border border-line bg-surface p-5">
+    <section className="rounded-2xl border border-line bg-surface shadow-card p-5">
       <h2 className="font-semibold text-ink">
         Quick Actions
       </h2>
@@ -364,7 +345,14 @@ export default function AdminDashboard() {
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {stats.map((item) => (
-          <StatCard key={item.label} item={item} />
+          <StatCard
+            key={item.label}
+            label={item.label}
+            value={item.value}
+            description={item.description}
+            icon={item.icon}
+            trend={item.change}
+          />
         ))}
       </div>
 

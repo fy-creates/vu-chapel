@@ -17,7 +17,7 @@ import {
 
 function SummaryCard({ label, value, icon: Icon, iconClass }) {
   return (
-    <div className="rounded-xl border border-[#eae6f0] bg-white p-5">
+    <div className="rounded-2xl border border-line bg-surface shadow-card p-5">
       <div className="flex items-center justify-between">
         <div>
           <p className="text-sm text-[#6b6578]">{label}</p>
@@ -102,7 +102,7 @@ export default function AttendanceHistory() {
       </section>
 
       {/* Records */}
-      <section className="overflow-hidden rounded-xl border border-[#eae6f0] bg-white">
+      <section className="overflow-hidden rounded-2xl border border-line bg-surface shadow-card">
         <div className="border-b border-[#eae6f0] p-5">
           <div>
             <h2 className="font-bold text-[#1f1b2d]">

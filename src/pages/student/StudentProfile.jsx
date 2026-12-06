@@ -13,7 +13,7 @@ import { student } from '../../data/studentData'
 
 function ProfileField({ label, value, icon: Icon }) {
   return (
-    <div className="rounded-xl border border-[#eae6f0] bg-white p-4">
+    <div className="rounded-2xl border border-line bg-surface shadow-card p-4">
       <div className="flex items-center gap-2 text-xs font-medium text-[#6b6578]">
         <Icon size={15} />
         {label}
@@ -42,7 +42,7 @@ export default function StudentProfile() {
       />
 
       {/* Student identity card */}
-      <section className="overflow-hidden rounded-xl border border-[#eae6f0] bg-white">
+      <section className="overflow-hidden rounded-2xl border border-line bg-surface shadow-card">
         <div className="h-28 bg-gradient-to-r from-[#2e1065] via-[#5b21b6] to-[#6d28d9]" />
 
         <div className="px-5 pb-6 sm:px-7">
@@ -71,7 +71,7 @@ export default function StudentProfile() {
       </section>
 
       {/* Academic information */}
-      <section className="rounded-xl border border-[#eae6f0] bg-white p-5 sm:p-6">
+      <section className="rounded-2xl border border-line bg-surface shadow-card p-5 sm:p-6">
         <div className="mb-5 flex items-center gap-3">
           <div className="rounded-xl bg-[#f3e8ff] p-3 text-[#6d28d9]">
             <GraduationCap size={21} />
@@ -120,7 +120,7 @@ export default function StudentProfile() {
       </section>
 
       {/* Account information */}
-      <section className="rounded-xl border border-[#eae6f0] bg-white p-5 sm:p-6">
+      <section className="rounded-2xl border border-line bg-surface shadow-card p-5 sm:p-6">
         <div className="flex items-start gap-3">
           <div className="rounded-xl bg-[#f3e8ff] p-3 text-[#6d28d9]">
             <ShieldCheck size={21} />

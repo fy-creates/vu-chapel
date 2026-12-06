@@ -1,4 +1,3 @@
-
 export default function Card({
   children,
   className = '',
@@ -8,8 +7,8 @@ export default function Card({
   return (
     <div
       className={`
-        rounded-xl border border-line bg-surface
-        shadow-sm
+        rounded-2xl border border-line bg-surface
+        shadow-card
         ${padding}
         ${className}
       `}

@@ -14,7 +14,7 @@ import { formatProtocolDate, formatProtocolTime } from './protocolData'
 
 function SummaryCard({ label, value, icon: Icon }) {
   return (
-    <div className="rounded-xl border border-line bg-white p-5">
+    <div className="rounded-2xl border border-line bg-surface shadow-card p-5">
       <div className="flex items-center justify-between gap-4">
         <div>
           <p className="text-sm text-muted">{label}</p>
@@ -106,7 +106,7 @@ export default function ProtocolHistory() {
         />
       </section>
 
-      <section className="overflow-hidden rounded-xl border border-line bg-white">
+      <section className="overflow-hidden rounded-2xl border border-line bg-surface shadow-card">
         <div className="border-b border-line p-5">
           <div>
             <h2 className="font-bold text-ink">Completed sessions</h2>

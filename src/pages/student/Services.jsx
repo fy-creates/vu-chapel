@@ -16,7 +16,7 @@ import {
 
 function ServiceCard({ service, upcoming }) {
   return (
-    <article className="rounded-xl border border-[#eae6f0] bg-white p-5 transition hover:border-[#d9d1e8]">
+    <article className="rounded-2xl border border-line bg-surface shadow-card p-5 transition hover:border-[#d9d1e8]">
       <div className="flex items-start justify-between gap-3">
         <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#f3e8ff] text-[#6d28d9]">
           <CalendarDays size={21} />
@@ -117,7 +117,7 @@ export default function Services() {
 
       {/* Service summary */}
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <div className="rounded-xl border border-[#eae6f0] bg-white p-5">
+        <div className="rounded-2xl border border-line bg-surface shadow-card p-5">
           <div className="flex items-center gap-3">
             <div className="rounded-xl bg-[#f3e8ff] p-3 text-[#6d28d9]">
               <CalendarClock size={21} />
@@ -131,7 +131,7 @@ export default function Services() {
           </div>
         </div>
 
-        <div className="rounded-xl border border-[#eae6f0] bg-white p-5">
+        <div className="rounded-2xl border border-line bg-surface shadow-card p-5">
           <div className="flex items-center gap-3">
             <div className="rounded-xl bg-gray-100 p-3 text-gray-600">
               <CheckCircle2 size={21} />
