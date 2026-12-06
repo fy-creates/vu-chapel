@@ -303,7 +303,7 @@ export default function StudentsManagement() {
         }
       />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 max-sm:[&>*:last-child:nth-child(odd)]:col-span-2">
+      <div className="grid grid-cols-2 gap-4 sm:grid-cols-2 xl:grid-cols-3 max-sm:[&>*:last-child:nth-child(odd)]:col-span-2">
         <StatCard
           label="Total students"
           value={students.length}

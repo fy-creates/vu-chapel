@@ -1,8 +1,6 @@
 import { NavLink } from 'react-router'
 import { LogOut, X } from 'lucide-react'
 
-import Logo3D from './Logo3D'
-
 export default function Sidebar({
   title,
   items,
@@ -24,29 +22,21 @@ export default function Sidebar({
 
       <aside
         className={`
-          stage-glow isolate fixed inset-y-0 left-0 z-50 flex w-64 flex-col
+          stage-glow isolate fixed bottom-0 left-0 top-0 z-50 flex w-64 flex-col
           bg-brand-950 text-white
           transition-transform duration-200 motion-reduce:transition-none
-          lg:translate-x-0
+          lg:top-[4.5rem] lg:z-30 lg:translate-x-0
           ${open ? 'translate-x-0' : '-translate-x-full'}
         `}
       >
-        <div className="flex h-28 items-center justify-between px-5">
-          <div className="flex items-center gap-3">
-            <Logo3D size={60} />
-            <div className="min-w-0">
-              <p className="truncate text-base font-bold leading-tight tracking-tight">
-                VU Chapel
-              </p>
-              <p className="truncate text-xs text-brand-200">Vision University</p>
-            </div>
-          </div>
-
+        {/* Phone drawer header (the top bar is covered while the drawer is open) */}
+        <div className="flex h-[4.5rem] items-center justify-between border-b border-white/10 px-5 lg:hidden">
+          <p className="text-base font-bold tracking-tight">VU Chapel</p>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close sidebar"
-            className="rounded-lg p-2 text-white/70 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-brand-300 lg:hidden"
+            className="rounded-lg p-2 text-white/70 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-brand-300"
           >
             <X size={20} />
           </button>

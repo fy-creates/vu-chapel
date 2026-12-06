@@ -5,6 +5,7 @@ import PageHeader from '../../components/shared/PageHeader'
 import StatCard from '../../components/ui/StatCard'
 import Card from '../../components/ui/Card'
 import Badge from '../../components/ui/Badge'
+import { AttendanceDonut, ServiceTrendChart } from '../../components/reports/ReportCharts'
 
 import { getAttendanceRecords } from '../../data/attendanceData'
 import { getServices } from '../../data/serviceData'
@@ -159,7 +160,7 @@ export default function Reports() {
         }
       />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4 max-sm:[&>*:last-child:nth-child(odd)]:col-span-2">
+      <div className="grid grid-cols-2 gap-4 sm:grid-cols-2 xl:grid-cols-4 max-sm:[&>*:last-child:nth-child(odd)]:col-span-2">
         <StatCard
           label="Attendance records"
           value={filteredRecords.length}
@@ -266,6 +267,11 @@ export default function Reports() {
           Clear filters
         </button>
       </Card>
+
+      <div className="grid gap-6 lg:grid-cols-[1.7fr_1fr]">
+        <ServiceTrendChart services={serviceSummary} />
+        <AttendanceDonut present={presentCount} absent={absentCount} />
+      </div>
 
       <Card padding="p-0" className="overflow-hidden">
         <div className="border-b border-line px-5 py-4">

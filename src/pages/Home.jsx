@@ -41,20 +41,19 @@ function Headline() {
 
 function StaffLinks() {
   const linkClass =
-    'rounded-sm underline decoration-brand-300 decoration-2 underline-offset-4 transition-colors hover:text-brand-700 hover:decoration-brand-600 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-600'
+    'inline-flex h-11 items-center rounded-xl border border-line bg-surface px-5 text-sm font-semibold text-brand-800 transition-colors hover:border-brand-300 hover:bg-brand-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 motion-reduce:transition-none'
 
   return (
-    <nav aria-label="Staff sign-in" className="mt-10 border-t border-line pt-6 text-sm text-muted">
-      <p className="font-medium text-ink">Chapel staff</p>
-      <ul className="mt-2 flex flex-wrap gap-x-6 gap-y-2">
+    <nav aria-label="Staff sign-in" className="mt-10 border-t border-line pt-6">
+      <ul className="flex flex-wrap gap-3">
         <li>
           <Link to="/protocol/login" className={linkClass}>
-            Protocol officer sign-in
+            Protocol<span className="sr-only"> sign-in</span>
           </Link>
         </li>
         <li>
           <Link to="/admin/login" className={linkClass}>
-            Administrator sign-in
+            Admin<span className="sr-only"> sign-in</span>
           </Link>
         </li>
       </ul>
